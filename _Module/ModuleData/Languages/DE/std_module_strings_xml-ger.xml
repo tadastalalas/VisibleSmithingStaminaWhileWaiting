@@ -27,15 +27,13 @@
 		<string id="ErodgkpkVhxKk" text="[Reisen] Aktuelle Ausdauer in Prozent anzeigen" />
 		<string id="jLu2I19JjbY84" text="Zeigt stündlich den aktuellen Prozentsatz der Schmiedeausdauer an, während Sie durch die Welt reisen." />
 		<string id="s2viSnCYOMSCW" text="Immersive Ausdauerregeneration" />
-		<string id="01qKs9tTnkpZk" text="Regeneriert Schmiedeausdauer basierend auf der Schmiedefertigkeit des Helden.\nEinfache Formel: (Schmiedefertigkeit / 20) = Regenerationsmenge pro Stunde. Überschreibt [Stunden bis zur vollständigen Regeneration]. In Siedlungen wird die Vanilla-Regeneration auf diesen Wert aufgefüllt." />
+		<string id="01qKs9tTnkpZk" text="Regeneriert Schmiedeausdauer basierend auf der Schmiedefertigkeit des Helden.{newline}Einfache Formel: (Schmiedefertigkeit / 20) = Regenerationsmenge pro Stunde. Überschreibt [Stunden bis zur vollständigen Regeneration]. In Siedlungen wird die Vanilla-Regeneration auf diesen Wert aufgefüllt." />
 		<string id="ey3zAJ91Tj1Fk" text="Stunden, um die Ausdauer vollständig wiederherzustellen" />
 		<string id="hkyjCW0dowCis" text="In wie vielen Stunden wird ein Held in der Gruppe seine Ausdauer von 0 % auf 100 % regenerieren? Wird ignoriert, wenn [Immersive Ausdauerregeneration] aktiviert ist. [Standard: 72 Stunden]" />
 		<string id="eyXXNJ2r9YjOv" text="Immersiver Regenerationsteiler" />
 		<string id="QnNdfiTqAmiD4" text="Eine Hilfszahl zur Berechnung, wie viel Ausdauer jede Stunde erneuert wird, wenn der Immersionsmodus ausgewählt ist. Höhere Zahl = längere Erneuerung. [Standard: 20]" />
-		<string id="1ATU24WRMck0h" text="" />		<!-- {=1ATU24WRMck0h} -->
-		<string id="OnMsUyV33fxjm" text="" />		<!-- {=OnMsUyV33fxjm} -->
-		<string id="46NA1GrO5aoXf" text="" />		<!-- {=46NA1GrO5aoXf} -->
-		<string id="OjIiv3Lo23U0h" text="" />		<!-- {=OjIiv3Lo23U0h} -->
-		<string id="TyZMxXhjj9rgu" text="" />		<!-- {=TyZMxXhjj9rgu} -->
+		<string id="VSSW_q7Tn2Lx" text="Technische Einstellungen" />
+		<string id="VSSW_R4mWk9d" text="Protokollierung für Debugging" />
+		<string id="VSSW_bZ3hY8s" text="Protokollierung für Debugging (nur Englisch). [Standard: deaktiviert]" />
 	</strings>
 </base>

@@ -27,15 +27,13 @@
 		<string id="ErodgkpkVhxKk" text="[Viajando] Mostrar porcentagem de resistência atual" />
 		<string id="jLu2I19JjbY84" text="Exibe a porcentagem atual de resistência de ferreiro a cada hora enquanto viaja pelo mundo." />
 		<string id="s2viSnCYOMSCW" text="Regeneração de Stamina Imersiva" />
-		<string id="01qKs9tTnkpZk" text="Regenera a resistência de ferraria com base na habilidade de ferraria do herói.\nFórmula simples: (Habilidade de ferraria / 20) = Quantidade de regeneração por hora. Substitui [Horas para repor a resistência totalmente]. Em assentamentos, a regeneração padrão do jogo é complementada até esse valor." />
+		<string id="01qKs9tTnkpZk" text="Regenera a resistência de ferraria com base na habilidade de ferraria do herói.{newline}Fórmula simples: (Habilidade de ferraria / 20) = Quantidade de regeneração por hora. Substitui [Horas para repor a resistência totalmente]. Em assentamentos, a regeneração padrão do jogo é complementada até esse valor." />
 		<string id="ey3zAJ91Tj1Fk" text="Horas para repor totalmente a resistência" />
 		<string id="hkyjCW0dowCis" text="Em quantas horas qualquer herói no grupo irá repor a resistência de 0% a 100%. Ignorado quando [Regeneração imersiva de resistência] está ativada. [Padrão: 72 horas]" />
 		<string id="eyXXNJ2r9YjOv" text="Divisor de regeneração imersiva" />
 		<string id="QnNdfiTqAmiD4" text="Um número auxiliar para calcular quanta stamina será reposta a cada hora se o modo imersivo for selecionado. Número maior = reposição mais longa. [Padrão: 20]" />
-		<string id="1ATU24WRMck0h" text="" />		<!-- {=1ATU24WRMck0h} -->
-		<string id="OnMsUyV33fxjm" text="" />		<!-- {=OnMsUyV33fxjm} -->
-		<string id="46NA1GrO5aoXf" text="" />		<!-- {=46NA1GrO5aoXf} -->
-		<string id="OjIiv3Lo23U0h" text="" />		<!-- {=OjIiv3Lo23U0h} -->
-		<string id="TyZMxXhjj9rgu" text="" />		<!-- {=TyZMxXhjj9rgu} -->
+		<string id="VSSW_q7Tn2Lx" text="Configurações técnicas" />
+		<string id="VSSW_R4mWk9d" text="Registro para depuração" />
+		<string id="VSSW_bZ3hY8s" text="Registro para depuração (somente em inglês). [Padrão: desabilitado]" />
 	</strings>
 </base>

@@ -27,15 +27,13 @@
 		<string id="ErodgkpkVhxKk" text="[Viajando] Mostrar porcentaje de resistencia actual" />
 		<string id="jLu2I19JjbY84" text="Muestra el porcentaje actual de resistencia de herrería cada hora mientras viajas por el mundo." />
 		<string id="s2viSnCYOMSCW" text="Regeneración de resistencia inmersiva" />
-		<string id="01qKs9tTnkpZk" text="Regenera la resistencia de herrería según la habilidad de herrería del héroe.\nFórmula simple: (Habilidad de herrería / 20) = Cantidad de regeneración por hora. Anula [Horas para recuperar la resistencia por completo]. En los asentamientos, la regeneración básica del juego se complementa hasta esta cantidad." />
+		<string id="01qKs9tTnkpZk" text="Regenera la resistencia de herrería según la habilidad de herrería del héroe.{newline}Fórmula simple: (Habilidad de herrería / 20) = Cantidad de regeneración por hora. Anula [Horas para recuperar la resistencia por completo]. En los asentamientos, la regeneración básica del juego se complementa hasta esta cantidad." />
 		<string id="ey3zAJ91Tj1Fk" text="Horas para reponer la resistencia por completo" />
 		<string id="hkyjCW0dowCis" text="En cuántas horas cualquier héroe del grupo recuperará su resistencia del 0 % al 100 %. Se ignora cuando [Regeneración inmersiva de resistencia] está activada. [Predeterminado: 72 horas]" />
 		<string id="eyXXNJ2r9YjOv" text="Divisor de regeneración inmersiva" />
 		<string id="QnNdfiTqAmiD4" text="Un número auxiliar para calcular cuánta energía se recuperará cada hora si se selecciona el modo inmersivo. Cuanto mayor sea el número, más tiempo se recuperará. [Predeterminado: 20]" />
-		<string id="1ATU24WRMck0h" text="" />		<!-- {=1ATU24WRMck0h} -->
-		<string id="OnMsUyV33fxjm" text="" />		<!-- {=OnMsUyV33fxjm} -->
-		<string id="46NA1GrO5aoXf" text="" />		<!-- {=46NA1GrO5aoXf} -->
-		<string id="OjIiv3Lo23U0h" text="" />		<!-- {=OjIiv3Lo23U0h} -->
-		<string id="TyZMxXhjj9rgu" text="" />		<!-- {=TyZMxXhjj9rgu} -->
+		<string id="VSSW_q7Tn2Lx" text="Configuraciones técnicas" />
+		<string id="VSSW_R4mWk9d" text="Registro para depuración" />
+		<string id="VSSW_bZ3hY8s" text="Registro para depuración (solo en inglés). [Predeterminado: desactivado]" />
 	</strings>
 </base>

@@ -27,15 +27,13 @@
 		<string id="ErodgkpkVhxKk" text="[Travelling] Show current stamina percent" />
 		<string id="jLu2I19JjbY84" text="Show current smithing stamina percent every hour while travelling in the world." />
 		<string id="s2viSnCYOMSCW" text="Immersive Stamina Regen" />
-		<string id="01qKs9tTnkpZk" text="Regenerate smithing stamina based on hero's smithing skill.\nSimple formula: (Smithing skill / 20) = Regeneration amount per hour. Overrides [Hours to replenish stamina fully]. In settlements the vanilla regeneration is topped up to this amount." />
+		<string id="01qKs9tTnkpZk" text="Regenerate smithing stamina based on hero's smithing skill.{newline}Simple formula: (Smithing skill / 20) = Regeneration amount per hour. Overrides [Hours to replenish stamina fully]. In settlements the vanilla regeneration is topped up to this amount." />
 		<string id="ey3zAJ91Tj1Fk" text="Hours to replenish stamina fully" />
 		<string id="hkyjCW0dowCis" text="In how many hours any hero in party will replenish stamina from 0% to 100%. Ignored when [Immersive stamina regeneration] is on. [Default: 72 hours]" />
 		<string id="eyXXNJ2r9YjOv" text="Immersive regeneration divisor" />
 		<string id="QnNdfiTqAmiD4" text="A helper number to calculate how much stamina will be replenished every hour if immersive mode is selected. Higher number = longer replenishment. [Default: 20]" />
-		<string id="1ATU24WRMck0h" text="" />		<!-- {=1ATU24WRMck0h} -->
-		<string id="OnMsUyV33fxjm" text="" />		<!-- {=OnMsUyV33fxjm} -->
-		<string id="46NA1GrO5aoXf" text="" />		<!-- {=46NA1GrO5aoXf} -->
-		<string id="OjIiv3Lo23U0h" text="" />		<!-- {=OjIiv3Lo23U0h} -->
-		<string id="TyZMxXhjj9rgu" text="" />		<!-- {=TyZMxXhjj9rgu} -->
+		<string id="VSSW_q7Tn2Lx" text="Technical settings" />
+		<string id="VSSW_R4mWk9d" text="Logging for debugging" />
+		<string id="VSSW_bZ3hY8s" text="Logging for debugging (English only). [Default: disabled]" />
 	</strings>
 </base>

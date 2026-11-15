@@ -27,15 +27,13 @@
 		<string id="ErodgkpkVhxKk" text="[En voyage] Afficher le pourcentage d'endurance actuel" />
 		<string id="jLu2I19JjbY84" text="Affichez le pourcentage d'endurance de forge actuel toutes les heures lorsque vous voyagez dans le monde." />
 		<string id="s2viSnCYOMSCW" text="Régénération immersive de l'endurance" />
-		<string id="01qKs9tTnkpZk" text="Régénérez l'endurance de forge en fonction de la compétence de forge du héros.\nFormule simple : (Compétence de forge / 20) = Quantité de régénération par heure. Remplace [Heures pour restaurer complètement l'endurance]. Dans les colonies, la régénération de base du jeu est complétée jusqu'à cette valeur." />
+		<string id="01qKs9tTnkpZk" text="Régénérez l'endurance de forge en fonction de la compétence de forge du héros.{newline}Formule simple : (Compétence de forge / 20) = Quantité de régénération par heure. Remplace [Heures pour restaurer complètement l'endurance]. Dans les colonies, la régénération de base du jeu est complétée jusqu'à cette valeur." />
 		<string id="ey3zAJ91Tj1Fk" text="Des heures pour reconstituer complètement l'endurance" />
 		<string id="hkyjCW0dowCis" text="En combien d'heures un héros du groupe récupère-t-il son endurance de 0 % à 100 % ? Ignoré lorsque [Régénération immersive de l'endurance] est activée. [Par défaut : 72 heures]" />
 		<string id="eyXXNJ2r9YjOv" text="Diviseur de régénération immersif" />
 		<string id="QnNdfiTqAmiD4" text="Un nombre d'aide pour calculer la quantité d'endurance qui sera reconstituée toutes les heures si le mode immersif est sélectionné. Plus le nombre est élevé, plus la reconstitution sera longue. [Par défaut : 20]" />
-		<string id="1ATU24WRMck0h" text="" />		<!-- {=1ATU24WRMck0h} -->
-		<string id="OnMsUyV33fxjm" text="" />		<!-- {=OnMsUyV33fxjm} -->
-		<string id="46NA1GrO5aoXf" text="" />		<!-- {=46NA1GrO5aoXf} -->
-		<string id="OjIiv3Lo23U0h" text="" />		<!-- {=OjIiv3Lo23U0h} -->
-		<string id="TyZMxXhjj9rgu" text="" />		<!-- {=TyZMxXhjj9rgu} -->
+		<string id="VSSW_q7Tn2Lx" text="Paramètres techniques" />
+		<string id="VSSW_R4mWk9d" text="Journalisation pour le débogage" />
+		<string id="VSSW_bZ3hY8s" text="Journalisation pour le débogage (anglais uniquement). [Par défaut : désactivé]" />
 	</strings>
 </base>

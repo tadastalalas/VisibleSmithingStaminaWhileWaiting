@@ -27,15 +27,13 @@
 		<string id="ErodgkpkVhxKk" text="[Podróżowanie] Pokaż aktualny procent wytrzymałości" />
 		<string id="jLu2I19JjbY84" text="Pokaż aktualny poziom wytrzymałości kowalskiej co godzinę podczas podróży po świecie." />
 		<string id="s2viSnCYOMSCW" text="Wciągająca regeneracja wytrzymałości" />
-		<string id="01qKs9tTnkpZk" text="Regeneruje wytrzymałość kowalską na podstawie umiejętności kowalskich bohatera.\nProsty wzór: (umiejętność kowalska / 20) = ilość regeneracji na godzinę. Nadpisuje [Godziny do pełnej regeneracji wytrzymałości]. W osadach regeneracja z podstawowej gry jest uzupełniana do tej wartości." />
+		<string id="01qKs9tTnkpZk" text="Regeneruje wytrzymałość kowalską na podstawie umiejętności kowalskich bohatera.{newline}Prosty wzór: (umiejętność kowalska / 20) = ilość regeneracji na godzinę. Nadpisuje [Godziny do pełnej regeneracji wytrzymałości]. W osadach regeneracja z podstawowej gry jest uzupełniana do tej wartości." />
 		<string id="ey3zAJ91Tj1Fk" text="Godziny na pełne uzupełnienie wytrzymałości" />
 		<string id="hkyjCW0dowCis" text="Po ilu godzinach bohater w drużynie odnowi wytrzymałość z 0% do 100%. Ignorowane, gdy włączona jest [Immersyjna regeneracja wytrzymałości]. [Domyślnie: 72 godziny]" />
 		<string id="eyXXNJ2r9YjOv" text="Dzielnik regeneracji immersyjnej" />
 		<string id="QnNdfiTqAmiD4" text="Liczba pomocnicza do obliczania, ile wytrzymałości będzie uzupełniane co godzinę, jeśli wybrano tryb immersyjny. Wyższa liczba = dłuższe uzupełnianie. [Domyślnie: 20]" />
-		<string id="1ATU24WRMck0h" text="" />		<!-- {=1ATU24WRMck0h} -->
-		<string id="OnMsUyV33fxjm" text="" />		<!-- {=OnMsUyV33fxjm} -->
-		<string id="46NA1GrO5aoXf" text="" />		<!-- {=46NA1GrO5aoXf} -->
-		<string id="OjIiv3Lo23U0h" text="" />		<!-- {=OjIiv3Lo23U0h} -->
-		<string id="TyZMxXhjj9rgu" text="" />		<!-- {=TyZMxXhjj9rgu} -->
+		<string id="VSSW_q7Tn2Lx" text="Ustawienia techniczne" />
+		<string id="VSSW_R4mWk9d" text="Rejestrowanie do debugowania" />
+		<string id="VSSW_bZ3hY8s" text="Rejestrowanie do debugowania (tylko w języku angielskim). [Domyślnie: wyłączone]" />
 	</strings>
 </base>

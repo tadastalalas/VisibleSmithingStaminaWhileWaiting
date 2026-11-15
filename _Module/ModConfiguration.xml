@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModConfiguration>
+    <NotificationSettings>
+        <ShowMessageInTheLog>true</ShowMessageInTheLog>
+        <ShowMessageOnTheScreen>true</ShowMessageOnTheScreen>
+        <ShowMessageAsPopUp>true</ShowMessageAsPopUp>
+    </NotificationSettings>
+    <AdditionalOptions>
+        <StopWaitingWhenStaminaIsFull>false</StopWaitingWhenStaminaIsFull>
+        <RegenStaminaWhileTravelling>true</RegenStaminaWhileTravelling>
+        <HoursToFullStaminaRegen>72</HoursToFullStaminaRegen>
+        <ShowNotificationsWhileTravelling>true</ShowNotificationsWhileTravelling>
+        <ShowCurrentPartysStaminaPercentWhileInTown>false</ShowCurrentPartysStaminaPercentWhileInTown>
+        <ShowCurrentStaminaPercentWhileTravelling>false</ShowCurrentStaminaPercentWhileTravelling>
+        <UseSmithingSkillForStaminaRegen>true</UseSmithingSkillForStaminaRegen>
+        <StaminaImmersiveRegenDivisor>20</StaminaImmersiveRegenDivisor>
+    </AdditionalOptions>
+    <TechnicalSettings>
+        <LoggingEnabled>false</LoggingEnabled>
+    </TechnicalSettings>
+</ModConfiguration>

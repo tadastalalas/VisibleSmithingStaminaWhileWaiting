@@ -403,7 +403,7 @@
 			</Style>
 			<!-- ======================= -->
 
-			<!-- Arena Overhaul compatibility -->
+			<!-- Arena Overhaul Redux compatibility -->
 			<Style Name="custom_arena_overhaul_grand_tournament_map_notification">
 				<BrushLayer Name="custom_arena_overhaul_grand_tournament_map_notification" IsHidden="false" />
 			</Style>
