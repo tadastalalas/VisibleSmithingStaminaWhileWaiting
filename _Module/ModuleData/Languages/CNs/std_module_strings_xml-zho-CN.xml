@@ -27,15 +27,13 @@
 		<string id="ErodgkpkVhxKk" text="[旅行] 显示当前体力百分比" />
 		<string id="jLu2I19JjbY84" text="在世界各地旅行时每小时显示当前锻造耐力百分比。" />
 		<string id="s2viSnCYOMSCW" text="沉浸式体力恢复" />
-		<string id="01qKs9tTnkpZk" text="根据英雄的锻造技能恢复锻造耐力。\n简单公式：（锻造技能/20）=每小时恢复量。此选项会覆盖[完全恢复耐力所需小时数]。在聚落中，游戏原版的恢复量会被补足至此数值。" />
+		<string id="01qKs9tTnkpZk" text="根据英雄的锻造技能恢复锻造耐力。{newline}简单公式：（锻造技能/20）=每小时恢复量。此选项会覆盖[完全恢复耐力所需小时数]。在聚落中，游戏原版的恢复量会被补足至此数值。" />
 		<string id="ey3zAJ91Tj1Fk" text="完全补充体力所需的时间" />
 		<string id="hkyjCW0dowCis" text="小队中任意一位英雄的耐力会在多少小时内从 0% 恢复至 100%。启用[沉浸式耐力恢复]时将被忽略。[默认：72 小时]" />
 		<string id="eyXXNJ2r9YjOv" text="沉浸式再生除数" />
 		<string id="QnNdfiTqAmiD4" text="如果选择沉浸模式，则计算每小时将补充多少体力的辅助数字。数字越大 = 补充时间越长。[默认值：20]" />
-		<string id="1ATU24WRMck0h" text="" />		<!-- {=1ATU24WRMck0h} -->
-		<string id="OnMsUyV33fxjm" text="" />		<!-- {=OnMsUyV33fxjm} -->
-		<string id="46NA1GrO5aoXf" text="" />		<!-- {=46NA1GrO5aoXf} -->
-		<string id="OjIiv3Lo23U0h" text="" />		<!-- {=OjIiv3Lo23U0h} -->
-		<string id="TyZMxXhjj9rgu" text="" />		<!-- {=TyZMxXhjj9rgu} -->
+		<string id="VSSW_q7Tn2Lx" text="技术设定" />
+		<string id="VSSW_R4mWk9d" text="除错日志" />
+		<string id="VSSW_bZ3hY8s" text="除错日志（仅限英文）。[ 预设：停用 ]" />
 	</strings>
 </base>

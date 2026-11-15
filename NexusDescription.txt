@@ -1,0 +1,82 @@
+[center][size=4]Get notified when your party's [color=#93c47d]smithing stamina[/color] is [color=#93c47d]replenished[/color].[/size]
+[size=3]Optionally [color=#93c47d]regenerate stamina while travelling[/color] and [color=#93c47d]stop waiting automatically[/color] when it's full.[/size]
+
+[color=#93c47d][size=3]Supported game versions: 1.5.7, 1.4.8, 1.4.7.[/size][/color]
+
+[img]https://i.ibb.co/py5nf7y/On-Screen-Message.png[/img]
+
+[img]https://i.ibb.co/KxvVgz5/Pop-Up-Notification.png[/img][/center]
+
+[color=#ffff00][size=4]Features[/size][/color]
+[color=#ffd966]Just plug and play; no need to change anything for a great experience.[/color]
+[color=#93c47d]Shows a notification when every party member's smithing stamina is full. Choose log, middle screen, round popup, or any combination.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
+[color=#ffd966]Stops waiting in town when stamina is full and pauses the game.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
+[color=#93c47d]Recovers smithing stamina while travelling, for the whole party.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
+[color=#ffd966]Immersive regeneration based on each hero's smithing skill: regeneration per hour = Smithing skill / 20. The divisor is adjustable.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
+[color=#93c47d]Or simple regeneration: pick how many hours it takes to go from 0% to 100%.[/color]
+[color=#ffd966]Shows your party's lowest stamina percent every game hour, in town and/or while travelling.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
+[color=#93c47d]Vanilla stamina regeneration in settlements is kept and topped up, never doubled.[/color]
+[color=#ffd966]Works with or without Mod Configuration Menu.[/color]
+[color=#93c47d]Translations for 12 languages.[/color]
+
+[center][color=#6fa8dc][size=4]Additional languages included (using copilot ai translation)[/size][/color]
+Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日本語, 한국어, Polski, Русский, Español (LA), Türkçe[/center]
+
+[color=#ffff00][size=4]Settings[/size][/color]
+[color=#6fa8dc]Select how you want your smithing stamina notifications to be shown:[/color]
+[color=#ffd966]Event log notification[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]Middle screen notification[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]Round popup notification[/color] - default [color=#6aa84f]on[/color]
+[color=#6fa8dc]Additional options:[/color]
+[color=#ffd966]Stop waiting when stamina is full[/color] - default [color=#e06666]off[/color]
+[color=#ffd966]Regenerate stamina while travelling[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]Hours to replenish stamina fully[/color] - 6 to 168, default [color=#93c47d]72[/color] (ignored when Immersive Stamina Regen is on)
+[color=#ffd966]Show notifications while travelling[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966][Town] Show current stamina percent[/color] - default [color=#e06666]off[/color]
+[color=#ffd966][Travelling] Show current stamina percent[/color] - default [color=#e06666]off[/color]
+[color=#ffd966]Immersive Stamina Regen[/color] - default [color=#6aa84f]on[/color]
+[color=#ffd966]Immersive regeneration divisor[/color] - 2 to 80, default [color=#93c47d]20[/color] (higher = slower regeneration)
+[color=#6fa8dc]Technical settings[/color]
+[color=#ffd966]Logging for debugging[/color] - default [color=#e06666]off[/color]
+
+[color=#6fa8dc]With Mod Configuration Menu:[/color] change them in game under [color=#ffd966]Options > Mod Options[/color]. Changes apply at once.
+[color=#6fa8dc]Without Mod Configuration Menu:[/color] open [color=#ffd966]Modules[/color]\[color=#f1c232]VisibleSmithingStaminaWhileWaiting[/color]\[color=#ffd966]ModConfiguration.xml[/color] in any text editor. The file is read every time a campaign is started or loaded. If it is deleted or broken, the mod creates a new one with the default values.
+
+[color=#ffff00][size=4]Game versions[/size][/color]
+[color=#93c47d]1.5.7[/color], [color=#93c47d]1.4.8[/color], [color=#93c47d]1.4.7[/color] in the same download. The mod picks the right files for your game by itself.
+
+[color=#ffff00][size=4]Compatibility[/size][/color]
+Can be added [color=#93c47d]anytime[/color]. Before removing it, dismiss any pending round popup notification.
+Stores only a [color=#93c47d]single flag[/color] and the pending round popup in the save game.
+One small Harmony patch (adds the round popup to the map notifications); everything else uses campaign events.
+[color=#ffd966]Better Smithing Continued[/color]: edit its MCM configuration as shown below to be compatible with this mod.
+
+[img]https://i.ibb.co/PZcy0nrM/Better-Smithing-Continued-Settings.jpg[/img]
+
+This mod replaces the map notification brushes (GUI\Brushes). Compatibility is already included for other mods that edit them: Artem's Assassination, Captivity Events, Education, World Events Announcer, Fourberie, Arena Overhaul Redux.
+[size=1](It is very rare that mods edit these brushes, so don't worry too much about it.)[/size]
+
+[color=#ffff00][size=4]Requirements[/size][/color]
+[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url] - [color=#e06666]required[/color].
+[url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url] - [color=#6aa84f]optional[/color], for changing the settings in game.
+
+[color=#ffff00][size=4]Installation[/size][/color]
+Updating? [color=#e06666]Delete the old mod folder first[/color], never overwrite it.
+Advisable to use [color=#ffd966]7zip[/color] to extract archive.
+Put it in [color=#ffd966]Mount & Blade II Bannerlord[/color]\[color=#f1c232]Modules[/color] folder.
+Enable the mod in the launcher. [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2006]Harmony[/url] (and [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/612]Mod Configuration Menu[/url], if you use it) must be above it.
+
+[color=#ffff00][size=4]Found a problem?[/size][/color]
+Generate a crash report link using [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] mod. How to do that the mini guide is here: [url=http://bannerlordmodding.lt/guides/how_to_report_a_crash/]How To Report A Crash[/url]
+Turn on [color=#ffd966]Logging for debugging[/color] in [color=#ffd966]MCM[/color] settings or [color=#ffd966]ModConfiguration.xml[/color] in mod folder, [color=#f6b26b]repeat the problem[/color], then attach the file from [color=#ffd966]Modules[/color]\[color=#f1c232]VisibleSmithingStaminaWhileWaiting[/color]\[color=#ffd966]logs[/color] to your [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/2018]ButterLib[/url] crash report.
+
+[color=#a4c2f4]General Credits:[/color]
+[url=https://next.nexusmods.com/profile/LesserScholar]Lesser Scholar[/url] who made extensive [url=https://www.youtube.com/watch?v=tOziMRXJ7tM&list=PLzebdAxJeltRwfJ8jzsNolgHkRvLjoCRC]Artisan Workshop Mod Tutorial[/url].
+[url=https://next.nexusmods.com/profile/LitauenLitauen]LitauenLitauen[/url] for his priceless modding documentation at [url=http://bannerlordmodding.lt/]BannerlordModding.lt[/url].
+Mount & Blade Modding community [url=https://discord.gg/TGpNRpXGQq]Discord Channel[/url].
+
+[color=#a4c2f4]Source On GitHub:[/color] [url=https://github.com/tadastalalas/SmithingStaminaDisplayedWhileWaiting]https://github.com/tadastalalas/SmithingStaminaDisplayedWhileWaiting[/url]
+[color=#a4c2f4]Issues, Suggestions & Other Miscellaneous:[/color] [url=https://discord.gg/NwS7yQgxvu]https://discord.gg/NwS7yQgxvu[/url]
+[color=#a4c2f4]Comprehensive Bannerlord Modding Guide:[/color] [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/11354]Vanilla Plus Proper Modding Notes[/url]
+[color=#a4c2f4]Other Mods:[/color] [url=https://www.nexusmods.com/profile/TadasTheLithuanian/mods]TadasTheLithuanian Nexus Profile[/url]
+[color=#a4c2f4]Support Me On:[/color] [url=https://ko-fi.com/tadasthelithuanian]https://ko-fi.com/tadasthelithuanian[/url] [color=#a4c2f4]or[/color] [url=https://paypal.me/tadastalalas]https://paypal.me/tadastalalas[/url]

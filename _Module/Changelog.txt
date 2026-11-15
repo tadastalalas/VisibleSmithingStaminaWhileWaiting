@@ -1,0 +1,6 @@
+VSSW v1.5.7.0 :
+
+- Updated for game version 1.5.7. Also supports 1.4.8 and 1.4.7.
+- Mod Configuration Menu is no longer required. Without it, change the settings in Modules\VisibleSmithingStaminaWhileWaiting\ModConfiguration.xml.
+- Added the "Logging for debugging" setting (default off) in the new "Technical settings" group. The log file is in Modules\VisibleSmithingStaminaWhileWaiting\logs.
+- Fixed "\n" showing instead of a line break in the "Immersive Stamina Regen" setting description.
