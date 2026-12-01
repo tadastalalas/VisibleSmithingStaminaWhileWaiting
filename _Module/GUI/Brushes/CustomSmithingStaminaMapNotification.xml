@@ -129,6 +129,12 @@
 			<BrushLayer Name="kingdomdestroyed" Sprite="SPGeneral\MapNotification\notification_illustration_kingdom_destroyed" IsHidden="true" />
 			<BrushLayer Name="alley_leader_died" Sprite="SPGeneral\MapNotification\notification_illustration_back_alley" IsHidden="true" />
 			<BrushLayer Name="alley_under_attack" Sprite="SPGeneral\MapNotification\notification_illustration_back_alley" IsHidden="true" />
+			<BrushLayer Name="blood_feud_started" Sprite="SPGeneral\MapNotification\notification_illustration_blood_feud_started" IsHidden="true" />
+			<BrushLayer Name="blood_feud_ended" Sprite="SPGeneral\MapNotification\notification_illustration_blood_feud_ended" IsHidden="true" />
+			<BrushLayer Name="blood_feud_clan_member_captured" Sprite="SPGeneral\MapNotification\notification_illustration_blood_feud_clan_member_captured" IsHidden="true" />
+			<BrushLayer Name="blood_feud_clan_member_executed" Sprite="SPGeneral\MapNotification\notification_illustration_blood_feud_clan_member_executed" IsHidden="true" />
+			<BrushLayer Name="blood_feud_clan_member_released" Sprite="SPGeneral\MapNotification\notification_illustration_blood_feud_clan_member_released" IsHidden="true" />
+			<BrushLayer Name="blood_feud_clan_member_executed_lord" Sprite="SPGeneral\MapNotification\notification_illustration_blood_feud_clan_member_executed_lord" IsHidden="true" />
 
 			<!-- Captivity Events compatibility -->
 			<BrushLayer Name="cecaptor" Sprite="CEEventNotification\notification_captor" IsHidden="true" />
@@ -344,6 +350,24 @@
 			</Style>
 			<Style Name="alley_under_attack">
 				<BrushLayer Name="alley_under_attack" IsHidden="false" />
+			</Style>
+			<Style Name="blood_feud_started">
+				<BrushLayer Name="blood_feud_started" IsHidden="false" />
+			</Style>
+			<Style Name="blood_feud_ended">
+				<BrushLayer Name="blood_feud_ended" IsHidden="false" />
+			</Style>
+			<Style Name="blood_feud_clan_member_captured">
+				<BrushLayer Name="blood_feud_clan_member_captured" IsHidden="false" />
+			</Style>
+			<Style Name="blood_feud_clan_member_executed">
+				<BrushLayer Name="blood_feud_clan_member_executed" IsHidden="false" />
+			</Style>
+			<Style Name="blood_feud_clan_member_released">
+				<BrushLayer Name="blood_feud_clan_member_released" IsHidden="false" />
+			</Style>
+			<Style Name="blood_feud_clan_member_executed_lord">
+				<BrushLayer Name="blood_feud_clan_member_executed_lord" IsHidden="false" />
 			</Style>
 
 			<!-- Captivity Events compatibility -->

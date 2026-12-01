@@ -1,3 +1,8 @@
+VSSW v1.5.7.1 :
+
+- Fixed "Smithing stamina replenished" showing again and again while travelling with companions, and waiting in town stopping, when nobody had smithed (only a hero's Smithing skill had gone up).
+- Fixed blood feud map notifications showing no icon on game version 1.5.7.
+
 VSSW v1.5.7.0 :
 
 - Updated for game version 1.5.7. Also supports 1.4.8 and 1.4.7.

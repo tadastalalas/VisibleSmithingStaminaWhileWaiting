@@ -1,0 +1,53 @@
+## VSSW v1.5.7.1
+
+- Fixed false "stamina replenished" notifications (and false "Stop waiting when stamina is full") caused by Smithing skill gain.
+  - Cause: vanilla `CraftingCampaignBehavior.GetMaxHeroCraftingStamina` = 100 + round(Smithing * 0.5) (1.4.8 and 1.5.7 source). Skill XP while travelling raised max but not current, so `AnyStaminaUsed()` (current < max) set `_staminaWasUsed`, and the notification fired once the gap filled.
+  - `Behaviors\VSSWhileWaiting.OnHourlyTick`: removed `if (usedBefore) _staminaWasUsed = true;`. A gap still drives regeneration and the hourly percent message, as before.
+  - Use is now set (`MarkStaminaUsed(source)`, party-wide) by vanilla events registered in `RegisterEvents` (1.4.7/1.4.8/1.5.7, no `#if`); each has one caller in `CraftingCampaignBehavior`, right at the stamina cost:
+    - `CampaignEvents.OnItemsRefinedEvent` (after cost, `DoRefinement`) and `OnEquipmentSmeltedByHeroEvent` (after cost, `DoSmelting`): only when the hero is in the main party (`IsInMainParty`).
+    - `OnNewItemCraftedEvent` (just before cost, `CreateCraftedWeaponInternal`): no hero argument; only main party heroes smith from the crafting screen.
+  - Backup for stamina spent outside those events (other mods, cheats): `CheckStaminaDropped` at the start of the hourly tick marks use when a party hero's current stamina is lower than at the last tick (`_lastStamina`, refilled by `RememberStamina` after regeneration, current party heroes only). Vanilla `HourlyTick` and the mod's regen only raise stamina, so skill gain never counts. A spend smaller than the same hour's regen is missed.
+  - A companion joining below max does not count as use (not in `_lastStamina` yet).
+  - Debug log line "Party smithing stamina was used: <refining|smelting|smithing|drop since last hour>." on the first use only.
+  - Dropped approach (never released): Harmony Prefix on `CraftingCampaignBehavior.SetHeroCraftingStamina`. The one-line setter is inlined by the JIT into `DoRefinement`, so the prefix missed refining (confirmed in the debug log: refining 87 -> 81 without a prefix call; smelting/smithing were seen). `Patches\CraftingCampaignBehaviorPatch.cs` deleted; Harmony still needed for `MapNotificationVMPatch`.
+- Save compatibility: none changed (same `_vsswStaminaWasUsed` key; `_lastStamina` is not saved). A save with the flag already on still shows one notification when stamina is full. Stamina spent outside the vanilla events between loading and the first hourly tick is not counted.
+- Test: travel with low-Smithing companions and notifications on -> no "replenished"; only refine (then only smelt, then only smith) in town -> "replenished" when full, "Stop waiting" still works; hourly percent unchanged; with "Logging for debugging" on, the log shows the use source.
+- `_Module\GUI\Brushes\CustomSmithingStaminaMapNotification.xml`: added the missing vanilla 1.5.7 `blood_feud_*` layers and styles (6 each: `started`, `ended`, `clan_member_captured`, `clan_member_executed`, `clan_member_released`, `clan_member_executed_lord`), same sprites as the ArenaOverhaulRedux and Education brush files. The file replaces `Map.Notification.Type.Circle.Image`, so blood feud notifications had no icon with the mod loaded. The layers are hidden unless a notification selects them.
+  - Compared with the other mods' copies of this brush (ArenaOverhaulRedux, Education, WorldEventsAnnouncer): no other style was missing. Save-compat: none. Test on 1.5.7: a blood feud notification shows its icon; 1.4.8: notifications still show.
+
+## VSSW v1.5.7.0
+
+- Migrated the mod to the multi-version standard (one code base, one DLL per game version, Bannerlord.ModuleLoader).
+  - csproj: `Bannerlord.BuildResourcesLite.Sdk` 1.2.3.41, netstandard2.0, `AssemblyName $(ModuleId).v$(GameVersion)`, `BuildForWindowsStore`, `v<ver>` define.
+  - Removed game HintPath references (incl. `MCMv5.dll`), `TargetFrameworks net472;net6`, Platforms, LangVersion, Nullable, IsExternalInit, Bannerlord.BuildResources, Harmony.Extensions (unused).
+  - Lib.Harmony 2.2.2 -> 2.4.2 (2.2.2 has no netstandard2.0 build; SubModule.xml already required Harmony v2.4.2).
+  - Added Bannerlord.ModuleLoader.Injector 1.0.1.50, Bannerlord.MCM 5.12.3 (compile only; same version SubModule.xml required before). Kept BUTR.Harmony.Analyzer 1.0.1.50.
+  - ModuleName `$(MSBuildProjectName)` -> "Visible Smithing Stamina While Waiting". Version 1.6.0 -> 1.5.7.0 (VERSION rule).
+  - `_Module\SubModule.xml`: single "Bannerlord Module Loader" submodule; Harmony required (`v$harmonyversion$`); MCM moved from DependedModules to optional LoadBeforeThis metadata (`v$mcmversion$`); StoryMode dependency removed (unused).
+- Moved files to the standard layout; namespaces file-scoped, only namespace/usings changed unless noted below.
+  - `VSSWhileWaiting.cs` (nested in SubModule) -> `Behaviors\VSSWhileWaiting.cs`, top-level class. Class name kept: `CampaignBehaviorBase.StringId = GetType().Name` (checked in 1.5.7 source), so saved data still loads.
+  - `Utilities.cs` -> `Behaviors\Utilities.cs`. `MCMSettings.cs` -> `Data\MCMSettings.cs`.
+  - `CustomSmithingStaminaMapNotification`, `CustomSmithingStaminaMapNotificationVM` (were in `SubModule.cs`) -> `UI\`. `CustomSaveDefiner` -> `Data\CustomSaveDefiner.cs` (ids 130572221 / 1 kept).
+  - `Patches\PopulateNotificationsPatch.cs` -> `Patches\MapNotificationVMPatch.cs` (class `MapNotificationVMPatch`, feature header; logs a warning when `_itemConstructors` is missing).
+  - `SubModule`: no longer partial; `PatchAll(typeof(SubModule).Assembly)` in `OnSubModuleLoad`, Harmony id "visible_smithing_stamina_while_waiting" kept (`ModInfo.HarmonyId`); `ModSettings.Reload()` in `OnGameStart`.
+- Literals moved to `Core\Balance.cs` (`FullStaminaPercent` 100, `MiddleScreenNotificationExtraTimeMs` 2000, `VanillaStaminaRecoveryBase` 5, `VanillaStaminaRecoveryPerSmithingSkill` 0.025f).
+  - Menu ids, sound event paths, notification identifier, SyncData key and save ids are named consts in their classes.
+- Settings: MCM optional.
+  - New `Core\ModSettings.cs` (only settings access; MCM read live in NoInlining methods, XML cached; `Reload` in `SubModule.OnGameStart`).
+  - New `Data\ModConfiguration.cs` (defaults/ranges as consts; sections `NotificationSettings`, `AdditionalOptions`, `TechnicalSettings` = MCM groups) + `_Module\ModConfiguration.xml`.
+  - `MCMSettings`: Id/FolderName "VisibleSmithingStaminaWhileWaiting" and property names/types kept; new `LoggingEnabled` in group "Technical settings" (GroupOrder 2).
+  - Removed the old "MCM Instance null -> new MCMSettings()" fallback; the behavior reads `ModSettings.X`.
+- Logging: new `Diagnostics\VsswLog.cs` (`Modules\VisibleSmithingStaminaWhileWaiting\logs\VisibleSmithingStaminaWhileWaiting_<date>.log`).
+  - Debug lines (only with `LoggingEnabled`): party stamina full, stopped waiting in town. Warnings: settings file problems, missing `MapNotificationVM._itemConstructors`.
+- Texts: all strings moved to `Core\Texts.cs`; English const text = the English xml (what players saw), not the old code text.
+  - Code text differed for `s2viSnCYOMSCW` ("Immersive stamina regeneration" in code, "Immersive Stamina Regen" in xml) and both group names (xml has a trailing colon).
+  - New ids (all 13 files): `VSSW_q7Tn2Lx` / `VSSW_R4mWk9d` / `VSSW_bZ3hY8s` (Technical settings, Logging for debugging + hint).
+  - Removed the 5 empty reserve rows (`1ATU24WRMck0h`, `OnMsUyV33fxjm`, `46NA1GrO5aoXf`, `OjIiv3Lo23U0h`, `TyZMxXhjj9rgu`) from all 13 files; never used in code.
+  - `\n` -> `{newline}` in `01qKs9tTnkpZk` (all 13 files and code).
+- 1.5.7 check (BannerlordSource1.5.7), no `#if` needed:
+  - `MapNotificationVM.PopulateTypeDictionary` (private) and `_itemConstructors` exist; `MapNotificationItemBaseVM` ctor, `_onInspect`, `NotificationIdentifier`.
+  - `CraftingCampaignBehavior.Get/SetHeroCraftingStamina`, `GetMaxHeroCraftingStamina`; `GetStaminaHourlyRecoveryRate` identical to the mod's mirror.
+  - `PlayerEncounter.IsPlayerWaiting`; menus "town" / "town_wait_menus"; `CampaignInformationManager.NewMapNoticeAdded`; `MBInformationManager.AddQuickInformation`.
+  - 1.5.7 also has public `MapNotificationVM.RegisterMapNotificationType`; not used (unverified on 1.4.7 / 1.4.8).
+- Save compatibility: none. SyncData key "_vsswStaminaWasUsed", behavior StringId "VSSWhileWaiting" and save type ids unchanged.
+- Test: with and without MCM; new game and old save; round popup, log and middle screen notifications; stop waiting in town; travel regen (hours and immersive); delete / break `ModConfiguration.xml`; `Build-AllVersions.ps1` for 1.5.7, 1.4.8, 1.4.7.

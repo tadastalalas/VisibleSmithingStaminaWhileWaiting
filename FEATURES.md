@@ -2,7 +2,7 @@
 
 | Feature | Gate | File |
 |---|---|---|
-| Notification when the whole party's smithing stamina is full (log, middle screen, round popup) | setting:ShowMessageInTheLog / ShowMessageOnTheScreen / ShowMessageAsPopUp | `Behaviors\VSSWhileWaiting.cs` |
+| Notification when the whole party's smithing stamina is full (log, middle screen, round popup), only after stamina was really spent | setting:ShowMessageInTheLog / ShowMessageOnTheScreen / ShowMessageAsPopUp | `Behaviors\VSSWhileWaiting.cs` |
 | Notifications also while travelling (not only in town) | setting:ShowNotificationsWhileTravelling | `Behaviors\VSSWhileWaiting.cs` |
 | Stop waiting in town when stamina is full | setting:StopWaitingWhenStaminaIsFull | `Behaviors\VSSWhileWaiting.cs` |
 | Party regenerates smithing stamina while travelling | setting:RegenStaminaWhileTravelling | `Behaviors\VSSWhileWaiting.cs`, `Behaviors\Utilities.cs` |

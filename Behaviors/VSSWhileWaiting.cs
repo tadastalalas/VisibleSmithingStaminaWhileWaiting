@@ -4,6 +4,7 @@ using TaleWorlds.CampaignSystem.CampaignBehaviors;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.CampaignSystem.Encounters;
 using TaleWorlds.CampaignSystem.GameMenus;
+using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
@@ -14,7 +15,7 @@ using VisibleSmithingStaminaWhileWaiting.UI;
 
 namespace VisibleSmithingStaminaWhileWaiting.Behaviors;
 
-// VSSW-FEATURE: Party smithing stamina notifications, stamina regeneration while travelling, stop waiting in town when stamina is full | gate: always
+// VSSW-FEATURE: Party smithing stamina notifications (only after stamina was really spent), stamina regeneration while travelling, stop waiting in town when stamina is full | gate: always
 // Kept exception: the class name is the save data id (CampaignBehaviorBase.StringId = GetType().Name). Never rename it.
 public class VSSWhileWaiting : CampaignBehaviorBase
 {
@@ -27,13 +28,29 @@ public class VSSWhileWaiting : CampaignBehaviorBase
 
     private readonly List<Hero> _partyHeroes = [];
     private readonly Dictionary<Hero, float> _regenRemainder = [];
+    private readonly Dictionary<Hero, int> _lastStamina = [];
     private bool _staminaWasUsed;
     private CraftingCampaignBehavior? _crafting;
 
-    public override void RegisterEvents() => CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, OnHourlyTick);
+    public override void RegisterEvents()
+    {
+        CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, OnHourlyTick);
+        // Vanilla CraftingCampaignBehavior fires each of these right at the stamina cost (refine/smelt after, smith just before).
+        CampaignEvents.OnItemsRefinedEvent.AddNonSerializedListener(this, (hero, _) => { if (IsInMainParty(hero)) MarkStaminaUsed("refining"); });
+        CampaignEvents.OnEquipmentSmeltedByHeroEvent.AddNonSerializedListener(this, (hero, _) => { if (IsInMainParty(hero)) MarkStaminaUsed("smelting"); });
+        // No hero argument; only main party heroes can smith from the crafting screen.
+        CampaignEvents.OnNewItemCraftedEvent.AddNonSerializedListener(this, (_, _, _) => MarkStaminaUsed("smithing"));
+    }
 
     // SyncData keys: _vsswStaminaWasUsed
     public override void SyncData(IDataStore dataStore) => dataStore.SyncData(StaminaWasUsedKey, ref _staminaWasUsed);
+
+    private void MarkStaminaUsed(string source)
+    {
+        if (_staminaWasUsed) return;
+        _staminaWasUsed = true;
+        VsswLog.Debug("Party smithing stamina was used: " + source + ".");
+    }
 
     private void OnHourlyTick()
     {
@@ -46,11 +63,15 @@ public class VSSWhileWaiting : CampaignBehaviorBase
         bool inTown = IsHeroInTown();
         bool inSettlement = hero.CurrentSettlement != null;
 
+        CheckStaminaDropped();
+
+        // A gap can also come from max stamina growing with Smithing skill; only real use sets _staminaWasUsed.
         bool usedBefore = AnyStaminaUsed();
-        if (usedBefore) _staminaWasUsed = true;
 
         if (usedBefore && (inSettlement || ModSettings.RegenStaminaWhileTravelling))
             RegenerateParty(inSettlement);
+
+        RememberStamina();
 
         bool usedAfter = usedBefore && AnyStaminaUsed();
 
@@ -71,6 +92,12 @@ public class VSSWhileWaiting : CampaignBehaviorBase
             StopWaiting();
     }
 
+    private static bool IsInMainParty(Hero? hero)
+    {
+        MobileParty? mainParty = Hero.MainHero?.PartyBelongedTo;
+        return hero != null && mainParty != null && hero.PartyBelongedTo == mainParty;
+    }
+
     private static bool IsAbleToRegenerate(Hero hero) =>
         hero is { PartyBelongedTo: not null, IsDead: false, IsDisabled: false, IsFugitive: false, IsPrisoner: false, IsReleased: false };
 
@@ -85,6 +112,32 @@ public class VSSWhileWaiting : CampaignBehaviorBase
             if (_crafting!.GetHeroCraftingStamina(hero) < _crafting.GetMaxHeroCraftingStamina(hero)) return true;
         }
         return false;
+    }
+
+    // Backup for stamina spent outside the vanilla events (e.g. by other mods). Only a drop since the last tick counts,
+    // so max stamina growing with Smithing skill never does. Vanilla and mod regeneration only raise stamina.
+    private void CheckStaminaDropped()
+    {
+        for (int i = 0; i < _partyHeroes.Count; i++)
+        {
+            Hero hero = _partyHeroes[i];
+            if (_lastStamina.TryGetValue(hero, out int last) && _crafting!.GetHeroCraftingStamina(hero) < last)
+            {
+                MarkStaminaUsed("drop since last hour");
+                return;
+            }
+        }
+    }
+
+    // Only current party heroes are kept, so a companion joining below max never counts as use.
+    private void RememberStamina()
+    {
+        _lastStamina.Clear();
+        for (int i = 0; i < _partyHeroes.Count; i++)
+        {
+            Hero hero = _partyHeroes[i];
+            _lastStamina[hero] = _crafting!.GetHeroCraftingStamina(hero);
+        }
     }
 
     private void RegenerateParty(bool inSettlement)
