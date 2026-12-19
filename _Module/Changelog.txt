@@ -1,3 +1,8 @@
+VSSW v1.5.7.2 :
+
+- Works with Serve as Soldier v1.5.7.8 or newer: while your lord's party stays in a town, castle or village, smithing stamina recovers as in any settlement (topped up, no longer about twice as fast).
+- Works with any Better Smithing Continued crafting stamina settings: immersive regeneration now tops up the recovery rates that mod gives inside and outside towns, instead of the base game's. Its settings no longer need changing for this mod.
+
 VSSW v1.5.7.1 :
 
 - Fixed "Smithing stamina replenished" showing again and again while travelling with companions, and waiting in town stopping, when nobody had smithed (only a hero's Smithing skill had gone up).

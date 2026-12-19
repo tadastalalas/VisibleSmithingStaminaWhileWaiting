@@ -9,6 +9,7 @@ using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.Localization;
+using VisibleSmithingStaminaWhileWaiting.Compat;
 using VisibleSmithingStaminaWhileWaiting.Core;
 using VisibleSmithingStaminaWhileWaiting.Diagnostics;
 using VisibleSmithingStaminaWhileWaiting.UI;
@@ -61,7 +62,8 @@ public class VSSWhileWaiting : CampaignBehaviorBase
 
         Utilities.FillHeroesInParty(hero, _partyHeroes);
         bool inTown = IsHeroInTown();
-        bool inSettlement = hero.CurrentSettlement != null;
+        // Serve as Soldier gives the settlement rate in the lord's settlement while the hidden party waits outside it: top up there, as in any settlement.
+        bool inSettlement = hero.CurrentSettlement != null || ServeAsSoldierCompat.LordSettlement != null;
 
         CheckStaminaDropped();
 
@@ -159,10 +161,15 @@ public class VSSWhileWaiting : CampaignBehaviorBase
     private static int SkillRegen(Hero hero, bool inSettlement)
     {
         int target = MathF.Round((float)hero.GetSkillValue(DefaultSkills.Crafting) / ModSettings.StaminaImmersiveRegenDivisor);
-        if (!inSettlement) return MathF.Max(1, target);
-        // Vanilla adds its own hourly rate while in a settlement; only top up to the immersive target.
-        return MathF.Max(0, target - VanillaHourlyRate(hero));
+        // Travelling with nothing else regenerating: at least 1.
+        int wanted = inSettlement ? target : MathF.Max(1, target);
+        // Only top up to the immersive target what the game (or Better Smithing Continued) already gives this hour.
+        return MathF.Max(0, wanted - GivenHourlyRate(hero, inSettlement));
     }
+
+    // Vanilla: its rate in any settlement, none while travelling. Better Smithing Continued: its own inside / outside towns rates.
+    private static int GivenHourlyRate(Hero hero, bool inSettlement) =>
+        BetterSmithingCompat.HourlyRate(hero, inSettlement) ?? (inSettlement ? VanillaHourlyRate(hero) : 0);
 
     // Carries the fractional remainder so HoursToFullStaminaRegen is accurate instead of rounded per hour.
     private int HoursRegen(Hero hero, int max)

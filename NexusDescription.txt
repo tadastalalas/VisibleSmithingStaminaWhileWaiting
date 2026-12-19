@@ -13,7 +13,7 @@
 [color=#ffd966]Immersive regeneration based on each hero's smithing skill: regeneration per hour = Smithing skill / 20. The divisor is adjustable.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
 [color=#93c47d]Or simple regeneration: pick how many hours it takes to go from 0% to 100%.[/color]
 [color=#ffd966]Shows your party's lowest stamina percent every game hour, in town and/or while travelling.[/color] ([color=#6aa84f]on[/color]/[color=#e06666]off[/color])
-[color=#93c47d]Vanilla stamina regeneration in settlements is kept and topped up, never doubled.[/color]
+[color=#93c47d]The game's own stamina regeneration (or Better Smithing Continued's) is kept and topped up, never doubled.[/color]
 [color=#ffd966]Works with or without Mod Configuration Menu.[/color]
 [color=#93c47d]Translations for 12 languages.[/color]
 
@@ -47,9 +47,8 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
 Can be added [color=#93c47d]anytime[/color]. Before removing it, dismiss any pending round popup notification.
 Stores only a [color=#93c47d]single flag[/color] and the pending round popup in the save game.
 One small Harmony patch (adds the round popup to the map notifications); everything else uses campaign events.
-[color=#ffd966]Better Smithing Continued[/color]: edit its MCM configuration as shown below to be compatible with this mod.
-
-[img]https://i.ibb.co/PZcy0nrM/Better-Smithing-Continued-Settings.jpg[/img]
+[color=#ffd966]Serve as Soldier[/color]: while your lord's party stays in a town, castle or village, stamina recovers as in any settlement (needs Serve as Soldier [color=#93c47d]1.5.7.8[/color] or newer).
+[color=#ffd966]Better Smithing Continued[/color]: works with any of its crafting stamina settings. Immersive regeneration tops up the recovery it gives inside and outside towns, never adds to it.
 
 This mod replaces the map notification brushes (GUI\Brushes). Compatibility is already included for other mods that edit them: Artem's Assassination, Captivity Events, Education, World Events Announcer, Fourberie, Arena Overhaul Redux.
 [size=1](It is very rare that mods edit these brushes, so don't worry too much about it.)[/size]
