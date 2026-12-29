@@ -9,7 +9,7 @@ internal static class Balance
     // Extra time the middle screen notification stays visible.
     internal const int MiddleScreenNotificationExtraTimeMs = 2000;
 
-    // Copy of vanilla CraftingCampaignBehavior.GetStaminaHourlyRecoveryRate (same in 1.4.7, 1.4.8 and 1.5.7). Never change.
+    // Copy of vanilla CraftingCampaignBehavior.GetStaminaHourlyRecoveryRate (checked in 1.5.7). Must always be the same as the game.
     internal const int VanillaStaminaRecoveryBase = 5;
     internal const float VanillaStaminaRecoveryPerSmithingSkill = 0.025f;
 }

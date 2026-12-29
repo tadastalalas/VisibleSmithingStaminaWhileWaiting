@@ -1,9 +1,9 @@
-using HarmonyLib;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
 using TaleWorlds.MountAndBlade;
 using VisibleSmithingStaminaWhileWaiting.Behaviors;
 using VisibleSmithingStaminaWhileWaiting.Core;
+using VisibleSmithingStaminaWhileWaiting.UI;
 
 namespace VisibleSmithingStaminaWhileWaiting;
 
@@ -12,7 +12,13 @@ public class SubModule : MBSubModuleBase
     protected override void OnSubModuleLoad()
     {
         base.OnSubModuleLoad();
-        new Harmony(ModInfo.HarmonyId).PatchAll(typeof(SubModule).Assembly);
+        MapNotificationRegistration.Enable();
+    }
+
+    protected override void OnSubModuleUnloaded()
+    {
+        base.OnSubModuleUnloaded();
+        MapNotificationRegistration.Disable();
     }
 
     protected override void OnGameStart(Game game, IGameStarter gameStarterObject)

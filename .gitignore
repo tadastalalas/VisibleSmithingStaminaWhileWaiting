@@ -361,3 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Cache of the game, the images come from _Module/AssetPackages
+/_Module/RuntimeDataCache/

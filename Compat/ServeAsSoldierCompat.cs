@@ -1,6 +1,5 @@
 using System;
 using System.Reflection;
-using HarmonyLib;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using VisibleSmithingStaminaWhileWaiting.Diagnostics;
@@ -39,9 +38,7 @@ internal static class ServeAsSoldierCompat
     private static void Resolve()
     {
         _resolved = true;
-#pragma warning disable BHA0003 // Serve as Soldier is optional and not referenced at build time.
-        Type? apiType = AccessTools.TypeByName(ApiTypeName);
-#pragma warning restore BHA0003
+        Type? apiType = Reflect.FindType(ApiTypeName);
         if (apiType == null)
         {
             VsswLog.Debug("Serve as Soldier not loaded: its compat is off.");
@@ -55,16 +52,16 @@ internal static class ServeAsSoldierCompat
             return;
         }
 
-        MethodInfo? hostParty = AccessTools.PropertyGetter(apiType, HostPartyPropertyName);
-        MethodInfo? getSnapshot = AccessTools.Method(apiType, GetSnapshotMethodName, Type.EmptyTypes);
-        FieldInfo? insideHostParty = getSnapshot == null ? null : AccessTools.Field(getSnapshot.ReturnType, InsideHostPartyFieldName);
+        MethodInfo? hostParty = Reflect.Getter(apiType, HostPartyPropertyName);
+        MethodInfo? getSnapshot = Reflect.Method(apiType, GetSnapshotMethodName);
+        FieldInfo? insideHostParty = getSnapshot == null ? null : Reflect.Field(getSnapshot.ReturnType, InsideHostPartyFieldName);
         if (hostParty is not { IsStatic: true } || hostParty.ReturnType != typeof(MobileParty) || getSnapshot is not { IsStatic: true } || insideHostParty?.FieldType != typeof(bool))
         {
             VsswLog.Warn($"Serve as Soldier {version}: {ApiTypeName}.{HostPartyPropertyName} / {GetSnapshotMethodName}().{InsideHostPartyFieldName} not found. Its lord's settlement counts as travelling.");
             return;
         }
 
-        _hostParty = AccessTools.MethodDelegate<Func<MobileParty?>>(hostParty);
+        _hostParty = (Func<MobileParty?>)hostParty.CreateDelegate(typeof(Func<MobileParty?>));
         _getSnapshot = getSnapshot;
         _insideHostParty = insideHostParty;
         VsswLog.Debug($"Serve as Soldier {version} found: the lord's settlement counts as the party's settlement.");

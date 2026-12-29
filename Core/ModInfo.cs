@@ -6,7 +6,6 @@ namespace VisibleSmithingStaminaWhileWaiting.Core;
 internal static class ModInfo
 {
     internal const string ModuleId = "VisibleSmithingStaminaWhileWaiting";
-    internal const string HarmonyId = "visible_smithing_stamina_while_waiting";
     internal const string ConfigurationFileName = "ModConfiguration.xml";
     internal const string LogFolderName = "logs";
 

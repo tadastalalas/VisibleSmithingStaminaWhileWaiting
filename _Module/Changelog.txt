@@ -1,3 +1,10 @@
+VSSW v1.5.7.3 :
+
+- This mod now only supports the latest game version, 1.5.7. The last version for 1.4.8 is under "Old files" on Nexus.
+- Harmony is no longer needed.
+- Fixed the round map notifications of some other mods losing their icons when this mod was installed too.
+- Fixed the small "more notifications" animation on the map running at half speed.
+
 VSSW v1.5.7.2 :
 
 - Works with Serve as Soldier v1.5.7.8 or newer: while your lord's party stays in a town, castle or village, smithing stamina recovers as in any settlement (topped up, no longer about twice as fast).

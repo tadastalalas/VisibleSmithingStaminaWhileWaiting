@@ -1,6 +1,5 @@
 using System;
 using System.Reflection;
-using HarmonyLib;
 using TaleWorlds.CampaignSystem;
 using VisibleSmithingStaminaWhileWaiting.Diagnostics;
 
@@ -44,21 +43,19 @@ internal static class BetterSmithingCompat
     private static void Resolve()
     {
         _resolved = true;
-#pragma warning disable BHA0003 // Better Smithing Continued is optional and not referenced at build time.
-        Type? settingsType = AccessTools.TypeByName(SettingsTypeName);
-        Type? patchesType = settingsType == null ? null : AccessTools.TypeByName(PatchesTypeName);
-#pragma warning restore BHA0003
+        Type? settingsType = Reflect.FindType(SettingsTypeName);
+        Type? patchesType = settingsType == null ? null : Reflect.FindType(PatchesTypeName);
         if (settingsType == null)
         {
             VsswLog.Debug("Better Smithing Continued not loaded: its compat is off.");
             return;
         }
 
-        MethodInfo? instance = AccessTools.PropertyGetter(settingsType, InstanceName);
-        PropertyInfo? infinite = AccessTools.Property(settingsType, InfiniteName);
-        PropertyInfo? inside = AccessTools.Property(settingsType, InsideName);
-        PropertyInfo? outside = AccessTools.Property(settingsType, OutsideName);
-        MethodInfo? rate = patchesType == null ? null : AccessTools.Method(patchesType, RateMethodName, [typeof(Hero), typeof(float)]);
+        MethodInfo? instance = Reflect.Getter(settingsType, InstanceName);
+        PropertyInfo? infinite = Reflect.Property(settingsType, InfiniteName);
+        PropertyInfo? inside = Reflect.Property(settingsType, InsideName);
+        PropertyInfo? outside = Reflect.Property(settingsType, OutsideName);
+        MethodInfo? rate = patchesType == null ? null : Reflect.Method(patchesType, RateMethodName, typeof(Hero), typeof(float));
         if (instance is not { IsStatic: true } || !settingsType.IsAssignableFrom(instance.ReturnType)
             || infinite?.PropertyType != typeof(bool) || inside?.PropertyType != typeof(float) || outside?.PropertyType != typeof(float)
             || rate is not { IsStatic: true } || rate.ReturnType != typeof(int))
@@ -72,7 +69,7 @@ internal static class BetterSmithingCompat
         _infinite = infinite;
         _inside = inside;
         _outside = outside;
-        _rate = AccessTools.MethodDelegate<Func<Hero, float, int>>(rate);
+        _rate = (Func<Hero, float, int>)rate.CreateDelegate(typeof(Func<Hero, float, int>));
         VsswLog.Debug("Better Smithing Continued found: immersive regeneration tops up its recovery rates.");
     }
 }
