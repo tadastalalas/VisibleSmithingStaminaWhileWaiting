@@ -2,10 +2,11 @@ using MCM.Abstractions.Attributes;
 using MCM.Abstractions.Attributes.v2;
 using MCM.Abstractions.Base.Global;
 using VisibleSmithingStaminaWhileWaiting.Core;
+using VisibleSmithingStaminaWhileWaiting.Data;
 
-namespace VisibleSmithingStaminaWhileWaiting.Data;
+namespace VisibleSmithingStaminaWhileWaiting.Mcm;
 
-// Used only when MCM is loaded. The only file that may use MCM types.
+// Compiled into VisibleSmithingStaminaWhileWaiting.MCM.dll (Mcm.targets), which is loaded only when MCM is active. MCM types belong only in this folder.
 internal class MCMSettings : AttributeGlobalSettings<MCMSettings>
 {
     // Released Id: changing it resets every player's saved settings.

@@ -1,7 +1,5 @@
 using System;
 using System.IO;
-using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
@@ -14,49 +12,47 @@ namespace VisibleSmithingStaminaWhileWaiting.Core;
 // The only place mod code reads settings from. MCM loaded -> MCM. MCM not loaded -> ModConfiguration.xml.
 internal static class ModSettings
 {
-    private const string McmAssemblyName = "MCMv5";
-
     private static ModConfiguration _xml = new();
     private static XmlSerializer? _serializer;
-    private static bool _useMcm;
+    private static McmBridge? _mcm;
 
-    internal static bool ShowMessageInTheLog => _useMcm ? McmShowMessageInTheLog() : _xml.NotificationSettings.ShowMessageInTheLog;
+    internal static bool ShowMessageInTheLog => _mcm != null ? _mcm.ShowMessageInTheLog() : _xml.NotificationSettings.ShowMessageInTheLog;
 
-    internal static bool ShowMessageOnTheScreen => _useMcm ? McmShowMessageOnTheScreen() : _xml.NotificationSettings.ShowMessageOnTheScreen;
+    internal static bool ShowMessageOnTheScreen => _mcm != null ? _mcm.ShowMessageOnTheScreen() : _xml.NotificationSettings.ShowMessageOnTheScreen;
 
-    internal static bool ShowMessageAsPopUp => _useMcm ? McmShowMessageAsPopUp() : _xml.NotificationSettings.ShowMessageAsPopUp;
+    internal static bool ShowMessageAsPopUp => _mcm != null ? _mcm.ShowMessageAsPopUp() : _xml.NotificationSettings.ShowMessageAsPopUp;
 
-    internal static bool StopWaitingWhenStaminaIsFull => _useMcm ? McmStopWaitingWhenStaminaIsFull() : _xml.AdditionalOptions.StopWaitingWhenStaminaIsFull;
+    internal static bool StopWaitingWhenStaminaIsFull => _mcm != null ? _mcm.StopWaitingWhenStaminaIsFull() : _xml.AdditionalOptions.StopWaitingWhenStaminaIsFull;
 
-    internal static bool RegenStaminaWhileTravelling => _useMcm ? McmRegenStaminaWhileTravelling() : _xml.AdditionalOptions.RegenStaminaWhileTravelling;
+    internal static bool RegenStaminaWhileTravelling => _mcm != null ? _mcm.RegenStaminaWhileTravelling() : _xml.AdditionalOptions.RegenStaminaWhileTravelling;
 
-    internal static int HoursToFullStaminaRegen => _useMcm ? McmHoursToFullStaminaRegen() : _xml.AdditionalOptions.HoursToFullStaminaRegen;
+    internal static int HoursToFullStaminaRegen => _mcm != null ? _mcm.HoursToFullStaminaRegen() : _xml.AdditionalOptions.HoursToFullStaminaRegen;
 
-    internal static bool ShowNotificationsWhileTravelling => _useMcm ? McmShowNotificationsWhileTravelling() : _xml.AdditionalOptions.ShowNotificationsWhileTravelling;
+    internal static bool ShowNotificationsWhileTravelling => _mcm != null ? _mcm.ShowNotificationsWhileTravelling() : _xml.AdditionalOptions.ShowNotificationsWhileTravelling;
 
-    internal static bool ShowCurrentPartysStaminaPercentWhileInTown => _useMcm ? McmShowCurrentPartysStaminaPercentWhileInTown() : _xml.AdditionalOptions.ShowCurrentPartysStaminaPercentWhileInTown;
+    internal static bool ShowCurrentPartysStaminaPercentWhileInTown => _mcm != null ? _mcm.ShowCurrentPartysStaminaPercentWhileInTown() : _xml.AdditionalOptions.ShowCurrentPartysStaminaPercentWhileInTown;
 
-    internal static bool ShowCurrentStaminaPercentWhileTravelling => _useMcm ? McmShowCurrentStaminaPercentWhileTravelling() : _xml.AdditionalOptions.ShowCurrentStaminaPercentWhileTravelling;
+    internal static bool ShowCurrentStaminaPercentWhileTravelling => _mcm != null ? _mcm.ShowCurrentStaminaPercentWhileTravelling() : _xml.AdditionalOptions.ShowCurrentStaminaPercentWhileTravelling;
 
-    internal static bool UseSmithingSkillForStaminaRegen => _useMcm ? McmUseSmithingSkillForStaminaRegen() : _xml.AdditionalOptions.UseSmithingSkillForStaminaRegen;
+    internal static bool UseSmithingSkillForStaminaRegen => _mcm != null ? _mcm.UseSmithingSkillForStaminaRegen() : _xml.AdditionalOptions.UseSmithingSkillForStaminaRegen;
 
-    internal static int StaminaImmersiveRegenDivisor => _useMcm ? McmStaminaImmersiveRegenDivisor() : _xml.AdditionalOptions.StaminaImmersiveRegenDivisor;
+    internal static int StaminaImmersiveRegenDivisor => _mcm != null ? _mcm.StaminaImmersiveRegenDivisor() : _xml.AdditionalOptions.StaminaImmersiveRegenDivisor;
 
-    internal static bool LoggingEnabled => _useMcm ? McmLoggingEnabled() : _xml.TechnicalSettings.LoggingEnabled;
+    internal static bool LoggingEnabled => _mcm != null ? _mcm.LoggingEnabled() : _xml.TechnicalSettings.LoggingEnabled;
 
     private static XmlSerializer Serializer => _serializer ??= new XmlSerializer(typeof(ModConfiguration));
 
     // Called on every campaign start.
     internal static void Reload()
     {
-        _useMcm = false;
+        _mcm = null;
         _xml = new ModConfiguration();
 
-        if (IsMcmLoaded())
+        if (McmBridge.Current is { } mcm)
         {
-            if (McmHasSettings())
+            if (mcm.HasSettings())
             {
-                _useMcm = true;
+                _mcm = mcm;
                 return;
             }
 
@@ -65,58 +61,6 @@ internal static class ModSettings
 
         _xml = LoadFromFile();
     }
-
-    private static bool IsMcmLoaded()
-    {
-        Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
-        for (int i = 0; i < assemblies.Length; i++)
-        {
-            if (assemblies[i].GetName().Name == McmAssemblyName) return true;
-        }
-
-        return false;
-    }
-
-    // Every method that touches MCMSettings must be NoInlining and may only be called when MCM is loaded.
-    // Otherwise the game tries to load MCM's classes and crashes when MCM is not installed.
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmHasSettings() => MCMSettings.Instance != null;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmShowMessageInTheLog() => MCMSettings.Instance?.ShowMessageInTheLog ?? ModConfiguration.ShowMessageInTheLogDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmShowMessageOnTheScreen() => MCMSettings.Instance?.ShowMessageOnTheScreen ?? ModConfiguration.ShowMessageOnTheScreenDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmShowMessageAsPopUp() => MCMSettings.Instance?.ShowMessageAsPopUp ?? ModConfiguration.ShowMessageAsPopUpDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmStopWaitingWhenStaminaIsFull() => MCMSettings.Instance?.StopWaitingWhenStaminaIsFull ?? ModConfiguration.StopWaitingWhenStaminaIsFullDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmRegenStaminaWhileTravelling() => MCMSettings.Instance?.RegenStaminaWhileTravelling ?? ModConfiguration.RegenStaminaWhileTravellingDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmHoursToFullStaminaRegen() => MCMSettings.Instance?.HoursToFullStaminaRegen ?? ModConfiguration.HoursToFullStaminaRegenDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmShowNotificationsWhileTravelling() => MCMSettings.Instance?.ShowNotificationsWhileTravelling ?? ModConfiguration.ShowNotificationsWhileTravellingDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmShowCurrentPartysStaminaPercentWhileInTown() => MCMSettings.Instance?.ShowCurrentPartysStaminaPercentWhileInTown ?? ModConfiguration.ShowCurrentPartysStaminaPercentWhileInTownDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmShowCurrentStaminaPercentWhileTravelling() => MCMSettings.Instance?.ShowCurrentStaminaPercentWhileTravelling ?? ModConfiguration.ShowCurrentStaminaPercentWhileTravellingDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmUseSmithingSkillForStaminaRegen() => MCMSettings.Instance?.UseSmithingSkillForStaminaRegen ?? ModConfiguration.UseSmithingSkillForStaminaRegenDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmStaminaImmersiveRegenDivisor() => MCMSettings.Instance?.StaminaImmersiveRegenDivisor ?? ModConfiguration.StaminaImmersiveRegenDivisorDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmLoggingEnabled() => MCMSettings.Instance?.LoggingEnabled ?? ModConfiguration.LoggingEnabledDefault;
 
     private static ModConfiguration LoadFromFile()
     {
