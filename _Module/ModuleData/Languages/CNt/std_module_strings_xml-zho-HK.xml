@@ -17,10 +17,14 @@
 		<string id="wY5QrbROdk7M5" text="在螢幕右側以圓形彈出視窗的形式顯示鍛造耐力通知。" />
 		<string id="GK78CZFIe9Dti" text="耐力全滿時停止等待" />
 		<string id="yOQyJJBraA767" text="當主角的耐力達到 100% 時停止等待。" />
+		<string id="VSSW_h4Xn8Qw" text="僅使用原版耐力恢復" />
+		<string id="VSSW_Jt6rB2y" text="此模組不會額外恢復鍛造耐力：耐力只會在定居點中以遊戲原版的速度恢復。[旅行時恢復耐力]、[完全恢復耐力所需小時數]和[沉浸式耐力恢復]將被忽略。通知仍會正常顯示。[ 預設：停用 ]" />
 		<string id="sO6sGMmSdvZQW" text="旅行時恢復耐力" />
 		<string id="Z1K0iP4UAKq6c" text="部隊中的所有英雄在旅行時都會恢復鍛造耐力。" />
 		<string id="6qMBxn8agWxK2" text="旅行時顯示通知" />
 		<string id="zCzem6NK44Yde" text="當英雄不在城鎮時顯示鍛造耐力恢復通知。" />
+		<string id="VSSW_p3Zc7Vd" text="等待時顯示耐力條" />
+		<string id="VSSW_Wk9sE5n" text="鍛造後在城鎮或城堡等待時，螢幕底部會滑入帶有耐力條的頭像，顯示部隊中耐力最低的英雄，耐力全滿後便會消失。[ 預設：啟用 ]" />
 		<string id="zdTrD1TxVpbQY" text="部隊耐力為 {percent}%" />
 		<string id="6oTamV4M8XdZO" text="[城鎮] 顯示目前耐力百分比" />
 		<string id="WtDruY7sQcxsx" text="在城鎮等待時每小時顯示當前鍛造耐力百分比。" />
@@ -29,7 +33,7 @@
 		<string id="s2viSnCYOMSCW" text="沉浸式耐力恢復" />
 		<string id="01qKs9tTnkpZk" text="根據英雄的鍛造技能恢復鍛造耐力。{newline}簡單公式：（鍛造技能 / 20）= 每小時恢復量。此選項會覆蓋[完全恢復耐力所需小時數]。在定居點中，原版的恢復量會被補足至此數值。" />
 		<string id="ey3zAJ91Tj1Fk" text="完全恢復耐力所需小時數" />
-		<string id="hkyjCW0dowCis" text="部隊中任何一位英雄的耐力從 0% 恢復到 100% 所需的小時數。啟用[沉浸式耐力恢復]時將被忽略。[ 預設：72 小時 ]" />
+		<string id="hkyjCW0dowCis" text="旅行時，部隊中任何一位英雄的耐力從 0% 恢復到 100% 所需的小時數。在定居點中，此恢復量會與原版的恢復量疊加。啟用[沉浸式耐力恢復]或[僅使用原版耐力恢復]時將被忽略。[ 預設：72 小時 ]" />
 		<string id="eyXXNJ2r9YjOv" text="沉浸式恢復除數" />
 		<string id="QnNdfiTqAmiD4" text="一個輔助數字，用於計算選擇沉浸模式時每小時將恢復多少耐力。數字越高 = 恢復時間越長。[ 預設：20 ]" />
 		<string id="VSSW_q7Tn2Lx" text="技術設定" />

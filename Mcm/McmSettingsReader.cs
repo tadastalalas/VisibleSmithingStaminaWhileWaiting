@@ -16,11 +16,15 @@ internal sealed class McmSettingsReader : McmBridge
 
     internal override bool StopWaitingWhenStaminaIsFull() => MCMSettings.Instance?.StopWaitingWhenStaminaIsFull ?? ModConfiguration.StopWaitingWhenStaminaIsFullDefault;
 
+    internal override bool VanillaStaminaRegenOnly() => MCMSettings.Instance?.VanillaStaminaRegenOnly ?? ModConfiguration.VanillaStaminaRegenOnlyDefault;
+
     internal override bool RegenStaminaWhileTravelling() => MCMSettings.Instance?.RegenStaminaWhileTravelling ?? ModConfiguration.RegenStaminaWhileTravellingDefault;
 
     internal override int HoursToFullStaminaRegen() => MCMSettings.Instance?.HoursToFullStaminaRegen ?? ModConfiguration.HoursToFullStaminaRegenDefault;
 
     internal override bool ShowNotificationsWhileTravelling() => MCMSettings.Instance?.ShowNotificationsWhileTravelling ?? ModConfiguration.ShowNotificationsWhileTravellingDefault;
+
+    internal override bool ShowStaminaBarsWhileWaiting() => MCMSettings.Instance?.ShowStaminaBarsWhileWaiting ?? ModConfiguration.ShowStaminaBarsWhileWaitingDefault;
 
     internal override bool ShowCurrentPartysStaminaPercentWhileInTown() => MCMSettings.Instance?.ShowCurrentPartysStaminaPercentWhileInTown ?? ModConfiguration.ShowCurrentPartysStaminaPercentWhileInTownDefault;
 

@@ -30,11 +30,15 @@ internal abstract class McmBridge
 
     internal abstract bool StopWaitingWhenStaminaIsFull();
 
+    internal abstract bool VanillaStaminaRegenOnly();
+
     internal abstract bool RegenStaminaWhileTravelling();
 
     internal abstract int HoursToFullStaminaRegen();
 
     internal abstract bool ShowNotificationsWhileTravelling();
+
+    internal abstract bool ShowStaminaBarsWhileWaiting();
 
     internal abstract bool ShowCurrentPartysStaminaPercentWhileInTown();
 

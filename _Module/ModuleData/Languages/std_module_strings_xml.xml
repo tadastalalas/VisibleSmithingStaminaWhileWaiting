@@ -17,10 +17,14 @@
 		<string id="wY5QrbROdk7M5" text="Show smithing stamina notification as a round pop up on the right side of the screen." />
 		<string id="GK78CZFIe9Dti" text="Stop waiting when stamina is full" />
 		<string id="yOQyJJBraA767" text="Hero will stop waiting when main hero stamina reaches 100%." />
+		<string id="VSSW_h4Xn8Qw" text="Vanilla stamina regeneration only" />
+		<string id="VSSW_Jt6rB2y" text="This mod adds no smithing stamina: it recovers only in settlements, at the game's own speed. [Regenerate stamina while travelling], [Hours to replenish stamina fully] and [Immersive Stamina Regen] are ignored. Notifications still work. [Default: disabled]" />
 		<string id="sO6sGMmSdvZQW" text="Regenerate stamina while travelling" />
 		<string id="Z1K0iP4UAKq6c" text="All hero party members will regenerate smithing stamina while travelling." />
 		<string id="6qMBxn8agWxK2" text="Show notifications while travelling" />
 		<string id="zCzem6NK44Yde" text="Show smithing stamina recovery notifications while hero is outside of town." />
+		<string id="VSSW_p3Zc7Vd" text="Show stamina bars while waiting" />
+		<string id="VSSW_Wk9sE5n" text="After smithing, while you wait in a town or castle, portraits with stamina bars slide in at the bottom of the screen. They show the heroes in your party with the least stamina and disappear when it is full. [Default: enabled]" />
 		<string id="zdTrD1TxVpbQY" text="Party's stamina is {percent}%" />
 		<string id="6oTamV4M8XdZO" text="[Town] Show current stamina percent" />
 		<string id="WtDruY7sQcxsx" text="Show current smithing stamina percent every hour while waiting in town." />
@@ -29,7 +33,7 @@
 		<string id="s2viSnCYOMSCW" text="Immersive Stamina Regen" />
 		<string id="01qKs9tTnkpZk" text="Regenerate smithing stamina based on hero's smithing skill.{newline}Simple formula: (Smithing skill / 20) = Regeneration amount per hour. Overrides [Hours to replenish stamina fully]. In settlements the vanilla regeneration is topped up to this amount." />
 		<string id="ey3zAJ91Tj1Fk" text="Hours to replenish stamina fully" />
-		<string id="hkyjCW0dowCis" text="In how many hours any hero in party will replenish stamina from 0% to 100%. Ignored when [Immersive stamina regeneration] is on. [Default: 72 hours]" />
+		<string id="hkyjCW0dowCis" text="In how many hours any hero in party will replenish stamina from 0% to 100% while travelling. In settlements this is added to the vanilla regeneration. Ignored when [Immersive Stamina Regen] or [Vanilla stamina regeneration only] is on. [Default: 72 hours]" />
 		<string id="eyXXNJ2r9YjOv" text="Immersive regeneration divisor" />
 		<string id="QnNdfiTqAmiD4" text="A helper number to calculate how much stamina will be replenished every hour if immersive mode is selected. Higher number = longer replenishment. [Default: 20]" />
 		<string id="VSSW_q7Tn2Lx" text="Technical settings" />

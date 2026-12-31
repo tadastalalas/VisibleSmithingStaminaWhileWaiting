@@ -14,12 +14,14 @@ public class SubModule : MBSubModuleBase
         base.OnSubModuleLoad();
         McmBridge.Load();
         MapNotificationRegistration.Enable();
+        StaminaBarsRegistration.Enable();
     }
 
     protected override void OnSubModuleUnloaded()
     {
         base.OnSubModuleUnloaded();
         MapNotificationRegistration.Disable();
+        StaminaBarsRegistration.Disable();
     }
 
     protected override void OnGameStart(Game game, IGameStarter gameStarterObject)

@@ -24,11 +24,15 @@ internal static class ModSettings
 
     internal static bool StopWaitingWhenStaminaIsFull => _mcm != null ? _mcm.StopWaitingWhenStaminaIsFull() : _xml.AdditionalOptions.StopWaitingWhenStaminaIsFull;
 
+    internal static bool VanillaStaminaRegenOnly => _mcm != null ? _mcm.VanillaStaminaRegenOnly() : _xml.AdditionalOptions.VanillaStaminaRegenOnly;
+
     internal static bool RegenStaminaWhileTravelling => _mcm != null ? _mcm.RegenStaminaWhileTravelling() : _xml.AdditionalOptions.RegenStaminaWhileTravelling;
 
     internal static int HoursToFullStaminaRegen => _mcm != null ? _mcm.HoursToFullStaminaRegen() : _xml.AdditionalOptions.HoursToFullStaminaRegen;
 
     internal static bool ShowNotificationsWhileTravelling => _mcm != null ? _mcm.ShowNotificationsWhileTravelling() : _xml.AdditionalOptions.ShowNotificationsWhileTravelling;
+
+    internal static bool ShowStaminaBarsWhileWaiting => _mcm != null ? _mcm.ShowStaminaBarsWhileWaiting() : _xml.AdditionalOptions.ShowStaminaBarsWhileWaiting;
 
     internal static bool ShowCurrentPartysStaminaPercentWhileInTown => _mcm != null ? _mcm.ShowCurrentPartysStaminaPercentWhileInTown() : _xml.AdditionalOptions.ShowCurrentPartysStaminaPercentWhileInTown;
 

@@ -17,10 +17,14 @@
 		<string id="wY5QrbROdk7M5" text="화면 오른쪽에 라운드 팝업으로 대장간 체력 알림을 표시합니다." />
 		<string id="GK78CZFIe9Dti" text="스태미나가 가득 찰 때까지 기다리지 마세요." />
 		<string id="yOQyJJBraA767" text="주인공의 체력이 100%에 도달하면 영웅은 대기를 멈춥니다." />
+		<string id="VSSW_h4Xn8Qw" text="기본 게임의 체력 회복만 사용" />
+		<string id="VSSW_Jt6rB2y" text="이 모드는 대장간 체력을 추가로 회복시키지 않습니다. 체력은 정착지에서만 기본 게임의 속도로 회복됩니다. [여행 중 체력을 재생하세요], [체력을 완전히 보충하는 데 걸리는 시간], [몰입형 체력 회복]은 무시됩니다. 알림은 계속 작동합니다. [기본값: 비활성화]" />
 		<string id="sO6sGMmSdvZQW" text="여행 중 체력을 재생하세요" />
 		<string id="Z1K0iP4UAKq6c" text="모든 영웅 파티원의 대장장이 체력이 여행 중에 재생성됩니다." />
 		<string id="6qMBxn8agWxK2" text="여행 중 알림 표시" />
 		<string id="zCzem6NK44Yde" text="영웅이 도시 밖에 있는 동안 대장장이 체력 회복 알림을 표시합니다." />
+		<string id="VSSW_p3Zc7Vd" text="대기 중 체력 막대 표시" />
+		<string id="VSSW_Wk9sE5n" text="대장간 작업 후 도시나 성에서 대기하는 동안 화면 하단에 체력 막대가 있는 초상화가 나타납니다. 파티에서 체력이 가장 낮은 영웅을 보여 주며, 체력이 가득 차면 사라집니다. [기본값: 활성화]" />
 		<string id="zdTrD1TxVpbQY" text="파티의 체력은 {percent}%입니다." />
 		<string id="6oTamV4M8XdZO" text="[타운] 현재 체력 백분율 표시" />
 		<string id="WtDruY7sQcxsx" text="마을에서 기다리는 동안 매 시간 현재의 대장간 체력 백분율을 표시합니다." />
@@ -29,7 +33,7 @@
 		<string id="s2viSnCYOMSCW" text="몰입형 체력 회복" />
 		<string id="01qKs9tTnkpZk" text="영웅의 대장간 기술에 따라 대장간 체력이 재생성됩니다.{newline}간단한 공식: (대장간 기술 / 20) = 시간당 재생량. [체력을 완전히 회복하는 데 걸리는 시간]을 무시합니다. 정착지에서는 기본 게임의 회복량이 이 값까지 보충됩니다." />
 		<string id="ey3zAJ91Tj1Fk" text="체력을 완전히 보충하는 데 걸리는 시간" />
-		<string id="hkyjCW0dowCis" text="파티에 있는 영웅이 체력을 0%에서 100%까지 회복하는 데 걸리는 시간은 얼마입니까? [몰입형 체력 재생]이 활성화된 경우 무시됩니다. [기본값: 72시간]" />
+		<string id="hkyjCW0dowCis" text="여행 중 파티에 있는 영웅이 체력을 0%에서 100%까지 회복하는 데 걸리는 시간입니다. 정착지에서는 기본 게임의 회복량에 더해집니다. [몰입형 체력 회복] 또는 [기본 게임의 체력 회복만 사용]이 활성화된 경우 무시됩니다. [기본값: 72시간]" />
 		<string id="eyXXNJ2r9YjOv" text="몰입형 재생 분할기" />
 		<string id="QnNdfiTqAmiD4" text="몰입형 모드를 선택하면 매 시간 얼마나 많은 스태미나가 보충되는지 계산하는 도우미 숫자입니다. 숫자가 높을수록 보충 시간이 길어집니다. [기본값: 20]" />
 		<string id="VSSW_q7Tn2Lx" text="기술 설정" />

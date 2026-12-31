@@ -17,10 +17,14 @@
 		<string id="wY5QrbROdk7M5" text="Afficher la notification d'endurance de forge sous forme de fenêtre contextuelle sur le côté droit de l'écran." />
 		<string id="GK78CZFIe9Dti" text="Arrêtez d'attendre lorsque votre endurance est pleine" />
 		<string id="yOQyJJBraA767" text="Le héros arrêtera d'attendre lorsque l'endurance du héros principal atteindra 100 %." />
+		<string id="VSSW_h4Xn8Qw" text="Régénération d'endurance du jeu de base uniquement" />
+		<string id="VSSW_Jt6rB2y" text="Ce mod n'ajoute aucune endurance de forge : elle se régénère uniquement dans les colonies, à la vitesse du jeu de base. [Régénérer son endurance en voyageant], [Des heures pour reconstituer complètement l'endurance] et [Régénération immersive de l'endurance] sont ignorés. Les notifications fonctionnent toujours. [Par défaut : désactivé]" />
 		<string id="sO6sGMmSdvZQW" text="Régénérer son endurance en voyageant" />
 		<string id="Z1K0iP4UAKq6c" text="Tous les membres du groupe de héros régénéreront leur endurance de forge pendant leur voyage." />
 		<string id="6qMBxn8agWxK2" text="Afficher les notifications pendant le voyage" />
 		<string id="zCzem6NK44Yde" text="Afficher les notifications de récupération d'endurance de forge pendant que le héros est hors de la ville." />
+		<string id="VSSW_p3Zc7Vd" text="Afficher les barres d'endurance pendant l'attente" />
+		<string id="VSSW_Wk9sE5n" text="Après avoir forgé, lorsque vous attendez dans une ville ou un château, des portraits avec des barres d'endurance apparaissent en bas de l'écran. Ils montrent les héros de votre groupe ayant le moins d'endurance et disparaissent quand elle est pleine. [Par défaut : activé]" />
 		<string id="zdTrD1TxVpbQY" text="L'endurance du groupe est de {percent}%" />
 		<string id="6oTamV4M8XdZO" text="[Ville] Afficher le pourcentage d'endurance actuel" />
 		<string id="WtDruY7sQcxsx" text="Affichez le pourcentage d'endurance de forge actuel toutes les heures pendant que vous attendez en ville." />
@@ -29,7 +33,7 @@
 		<string id="s2viSnCYOMSCW" text="Régénération immersive de l'endurance" />
 		<string id="01qKs9tTnkpZk" text="Régénérez l'endurance de forge en fonction de la compétence de forge du héros.{newline}Formule simple : (Compétence de forge / 20) = Quantité de régénération par heure. Remplace [Heures pour restaurer complètement l'endurance]. Dans les colonies, la régénération de base du jeu est complétée jusqu'à cette valeur." />
 		<string id="ey3zAJ91Tj1Fk" text="Des heures pour reconstituer complètement l'endurance" />
-		<string id="hkyjCW0dowCis" text="En combien d'heures un héros du groupe récupère-t-il son endurance de 0 % à 100 % ? Ignoré lorsque [Régénération immersive de l'endurance] est activée. [Par défaut : 72 heures]" />
+		<string id="hkyjCW0dowCis" text="En combien d'heures un héros du groupe récupère son endurance de 0 % à 100 % en voyageant. Dans les colonies, cela s'ajoute à la régénération du jeu de base. Ignoré lorsque [Régénération immersive de l'endurance] ou [Régénération d'endurance du jeu de base uniquement] est activé. [Par défaut : 72 heures]" />
 		<string id="eyXXNJ2r9YjOv" text="Diviseur de régénération immersif" />
 		<string id="QnNdfiTqAmiD4" text="Un nombre d'aide pour calculer la quantité d'endurance qui sera reconstituée toutes les heures si le mode immersif est sélectionné. Plus le nombre est élevé, plus la reconstitution sera longue. [Par défaut : 20]" />
 		<string id="VSSW_q7Tn2Lx" text="Paramètres techniques" />

@@ -32,12 +32,16 @@ internal static class Texts
         public const string GroupAdditional = "{=2wemouR6uduxG}Additional options:";
         public const string StopWaitingWhenStaminaIsFull = "{=GK78CZFIe9Dti}Stop waiting when stamina is full";
         public const string StopWaitingWhenStaminaIsFullHint = "{=yOQyJJBraA767}Hero will stop waiting when main hero stamina reaches 100%.";
+        public const string VanillaStaminaRegenOnly = "{=VSSW_h4Xn8Qw}Vanilla stamina regeneration only";
+        public const string VanillaStaminaRegenOnlyHint = "{=VSSW_Jt6rB2y}This mod adds no smithing stamina: it recovers only in settlements, at the game's own speed. [Regenerate stamina while travelling], [Hours to replenish stamina fully] and [Immersive Stamina Regen] are ignored. Notifications still work. [Default: disabled]";
         public const string RegenStaminaWhileTravelling = "{=sO6sGMmSdvZQW}Regenerate stamina while travelling";
         public const string RegenStaminaWhileTravellingHint = "{=Z1K0iP4UAKq6c}All hero party members will regenerate smithing stamina while travelling.";
         public const string HoursToFullStaminaRegen = "{=ey3zAJ91Tj1Fk}Hours to replenish stamina fully";
-        public const string HoursToFullStaminaRegenHint = "{=hkyjCW0dowCis}In how many hours any hero in party will replenish stamina from 0% to 100%. Ignored when [Immersive stamina regeneration] is on. [Default: 72 hours]";
+        public const string HoursToFullStaminaRegenHint = "{=hkyjCW0dowCis}In how many hours any hero in party will replenish stamina from 0% to 100% while travelling. In settlements this is added to the vanilla regeneration. Ignored when [Immersive Stamina Regen] or [Vanilla stamina regeneration only] is on. [Default: 72 hours]";
         public const string ShowNotificationsWhileTravelling = "{=6qMBxn8agWxK2}Show notifications while travelling";
         public const string ShowNotificationsWhileTravellingHint = "{=zCzem6NK44Yde}Show smithing stamina recovery notifications while hero is outside of town.";
+        public const string ShowStaminaBarsWhileWaiting = "{=VSSW_p3Zc7Vd}Show stamina bars while waiting";
+        public const string ShowStaminaBarsWhileWaitingHint = "{=VSSW_Wk9sE5n}After smithing, while you wait in a town or castle, portraits with stamina bars slide in at the bottom of the screen. They show the heroes in your party with the least stamina and disappear when it is full. [Default: enabled]";
         public const string ShowCurrentPartysStaminaPercentWhileInTown = "{=6oTamV4M8XdZO}[Town] Show current stamina percent";
         public const string ShowCurrentPartysStaminaPercentWhileInTownHint = "{=WtDruY7sQcxsx}Show current smithing stamina percent every hour while waiting in town.";
         public const string ShowCurrentStaminaPercentWhileTravelling = "{=ErodgkpkVhxKk}[Travelling] Show current stamina percent";

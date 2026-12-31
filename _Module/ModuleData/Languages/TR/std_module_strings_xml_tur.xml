@@ -17,10 +17,14 @@
 		<string id="wY5QrbROdk7M5" text="Ekranın sağ tarafında demircilik dayanıklılığı bildirimini yuvarlak bir açılır pencere olarak göster." />
 		<string id="GK78CZFIe9Dti" text="Dayanıklılık dolduğunda beklemeyi bırakın" />
 		<string id="yOQyJJBraA767" text="Ana kahramanın dayanıklılığı %100'e ulaştığında kahraman beklemeyi bırakacaktır." />
+		<string id="VSSW_h4Xn8Qw" text="Yalnızca oyunun kendi dayanıklılık yenilenmesi" />
+		<string id="VSSW_Jt6rB2y" text="Bu mod demircilik dayanıklılığı eklemez: dayanıklılık yalnızca yerleşkelerde, oyunun kendi hızında yenilenir. [Seyahat ederken dayanıklılığınızı yenileyin], [Dayanıklılığı tamamen yenilemek için saatler] ve [Sürükleyici Dayanıklılık Yenilenmesi] yok sayılır. Bildirimler çalışmaya devam eder. [Varsayılan: devre dışı]" />
 		<string id="sO6sGMmSdvZQW" text="Seyahat ederken dayanıklılığınızı yenileyin" />
 		<string id="Z1K0iP4UAKq6c" text="Tüm kahraman grubu üyeleri seyahat ederken demircilik dayanıklılıklarını yenileyecekler." />
 		<string id="6qMBxn8agWxK2" text="Seyahat ederken bildirimleri göster" />
 		<string id="zCzem6NK44Yde" text="Kahraman şehir dışındayken demircilik dayanıklılığının geri kazanılması bildirimlerini göster." />
+		<string id="VSSW_p3Zc7Vd" text="Beklerken dayanıklılık çubuklarını göster" />
+		<string id="VSSW_Wk9sE5n" text="Demircilikten sonra bir şehirde veya kalede beklerken ekranın altında dayanıklılık çubuklu portreler belirir. Grubunuzda dayanıklılığı en düşük olan kahramanları gösterir ve dayanıklılık dolunca kaybolur. [Varsayılan: etkin]" />
 		<string id="zdTrD1TxVpbQY" text="Partinin dayanıklılığı {percent}%" />
 		<string id="6oTamV4M8XdZO" text="[Kasaba] Mevcut dayanıklılık yüzdesini göster" />
 		<string id="WtDruY7sQcxsx" text="Şehirde beklerken her saat güncel demircilik dayanıklılık yüzdesini göster." />
@@ -29,7 +33,7 @@
 		<string id="s2viSnCYOMSCW" text="Sürükleyici Dayanıklılık Yenilenmesi" />
 		<string id="01qKs9tTnkpZk" text="Kahramanın demircilik becerisine bağlı olarak demircilik dayanıklılığını yeniler.{newline}Basit formül: (Demircilik becerisi / 20) = Saat başına yenilenme miktarı. [Dayanıklılığın tamamen yenilenmesi için gereken saat] ayarını geçersiz kılar. Yerleşimlerde oyunun kendi yenilenmesi bu miktara tamamlanır." />
 		<string id="ey3zAJ91Tj1Fk" text="Dayanıklılığı tamamen yenilemek için saatler" />
-		<string id="hkyjCW0dowCis" text="Partideki herhangi bir kahramanın dayanıklılığını %0'dan %100'e kaç saatte yeniler? [Sürükleyici dayanıklılık yenilenmesi] etkinse yok sayılır. [Varsayılan: 72 saat]" />
+		<string id="hkyjCW0dowCis" text="Partideki herhangi bir kahramanın seyahat ederken dayanıklılığını %0'dan %100'e kaç saatte yenileyeceği. Yerleşkelerde bu, oyunun kendi yenilenmesine eklenir. [Sürükleyici Dayanıklılık Yenilenmesi] veya [Yalnızca oyunun kendi dayanıklılık yenilenmesi] etkinse yok sayılır. [Varsayılan: 72 saat]" />
 		<string id="eyXXNJ2r9YjOv" text="Sürükleyici rejenerasyon bölücü" />
 		<string id="QnNdfiTqAmiD4" text="Eğer sürükleyici mod seçilirse her saat ne kadar dayanıklılığın yenileneceğini hesaplamak için bir yardımcı sayı. Daha yüksek sayı = daha uzun yenileme. [Varsayılan: 20]" />
 		<string id="VSSW_q7Tn2Lx" text="Teknik ayarlar" />

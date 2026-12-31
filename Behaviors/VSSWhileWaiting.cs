@@ -21,7 +21,8 @@ namespace VisibleSmithingStaminaWhileWaiting.Behaviors;
 public class VSSWhileWaiting : CampaignBehaviorBase
 {
     private const string TownMenuId = "town";
-    private const string TownWaitMenuId = "town_wait_menus";
+    // Towns and castles; villages have their own waiting menu.
+    internal const string TownWaitMenuId = "town_wait_menus";
     private const string MiddleScreenNotificationSound = "event:/ui/notification/quest_start";
     // Kept exception: released key without the vssw_ form. Never rename it.
     private const string StaminaWasUsedKey = "_vsswStaminaWasUsed";
@@ -45,6 +46,28 @@ public class VSSWhileWaiting : CampaignBehaviorBase
 
     // SyncData keys: _vsswStaminaWasUsed
     public override void SyncData(IDataStore dataStore) => dataStore.SyncData(StaminaWasUsedKey, ref _staminaWasUsed);
+
+    // For the stamina bars: the most tired party heroes first. Empty when nobody smithed since the party was last full, or nobody is tired enough.
+    internal void FillTiredHeroes(List<Hero> buffer)
+    {
+        buffer.Clear();
+        Hero? hero = Hero.MainHero;
+        _crafting ??= Campaign.Current?.GetCampaignBehavior<CraftingCampaignBehavior>();
+        if (hero == null || _crafting == null) return;
+
+        Utilities.FillHeroesInParty(hero, _partyHeroes);
+        CheckStaminaDropped();
+        if (!_staminaWasUsed) return;
+
+        for (int i = 0; i < _partyHeroes.Count; i++)
+            if (StaminaPercent(_partyHeroes[i]) < Balance.StaminaBarsBelowPercent) buffer.Add(_partyHeroes[i]);
+
+        buffer.Sort((a, b) => StaminaPercent(a).CompareTo(StaminaPercent(b)));
+        if (buffer.Count > Balance.StaminaBarsMaxHeroes) buffer.RemoveRange(Balance.StaminaBarsMaxHeroes, buffer.Count - Balance.StaminaBarsMaxHeroes);
+    }
+
+    private int StaminaPercent(Hero hero) =>
+        _crafting!.GetHeroCraftingStamina(hero) * Balance.FullStaminaPercent / _crafting.GetMaxHeroCraftingStamina(hero);
 
     private void MarkStaminaUsed(string source)
     {
@@ -70,7 +93,7 @@ public class VSSWhileWaiting : CampaignBehaviorBase
         // A gap can also come from max stamina growing with Smithing skill; only real use sets _staminaWasUsed.
         bool usedBefore = AnyStaminaUsed();
 
-        if (usedBefore && (inSettlement || ModSettings.RegenStaminaWhileTravelling))
+        if (usedBefore && !ModSettings.VanillaStaminaRegenOnly && (inSettlement || ModSettings.RegenStaminaWhileTravelling))
             RegenerateParty(inSettlement);
 
         RememberStamina();
@@ -195,8 +218,7 @@ public class VSSWhileWaiting : CampaignBehaviorBase
         int lowest = Balance.FullStaminaPercent;
         for (int i = 0; i < _partyHeroes.Count; i++)
         {
-            Hero hero = _partyHeroes[i];
-            int percent = _crafting!.GetHeroCraftingStamina(hero) * Balance.FullStaminaPercent / _crafting.GetMaxHeroCraftingStamina(hero);
+            int percent = StaminaPercent(_partyHeroes[i]);
             if (percent < lowest) lowest = percent;
         }
         InformationManager.DisplayMessage(new InformationMessage(Texts.PartyStaminaPercent(lowest).ToString()));

@@ -17,10 +17,14 @@
 		<string id="wY5QrbROdk7M5" text="Exibir notificação de resistência de ferreiro como um pop-up redondo no lado direito da tela." />
 		<string id="GK78CZFIe9Dti" text="Pare de esperar quando a resistência estiver cheia" />
 		<string id="yOQyJJBraA767" text="O herói parará de esperar quando a resistência do herói principal atingir 100%." />
+		<string id="VSSW_h4Xn8Qw" text="Apenas a regeneração de resistência original do jogo" />
+		<string id="VSSW_Jt6rB2y" text="Este mod não adiciona resistência de ferraria: ela se recupera apenas em povoamentos, na velocidade do próprio jogo. [Regenera a resistência enquanto viaja], [Horas para repor totalmente a resistência] e [Regeneração de Stamina Imersiva] são ignorados. As notificações continuam funcionando. [Padrão: desabilitado]" />
 		<string id="sO6sGMmSdvZQW" text="Regenera a resistência enquanto viaja" />
 		<string id="Z1K0iP4UAKq6c" text="Todos os membros do grupo de heróis regenerarão a resistência de ferraria enquanto viajam." />
 		<string id="6qMBxn8agWxK2" text="Mostrar notificações enquanto viaja" />
 		<string id="zCzem6NK44Yde" text="Exibir notificações de recuperação de resistência de ferraria enquanto o herói estiver fora da cidade." />
+		<string id="VSSW_p3Zc7Vd" text="Mostrar barras de resistência enquanto espera" />
+		<string id="VSSW_Wk9sE5n" text="Depois de usar a ferraria, enquanto você espera em uma cidade ou castelo, retratos com barras de resistência surgem na parte inferior da tela. Eles mostram os heróis do seu grupo com menos resistência e desaparecem quando ela está cheia. [Padrão: habilitado]" />
 		<string id="zdTrD1TxVpbQY" text="A resistência do grupo é {percent}%" />
 		<string id="6oTamV4M8XdZO" text="[Cidade] Mostrar porcentagem de resistência atual" />
 		<string id="WtDruY7sQcxsx" text="Exibe a porcentagem atual de resistência de ferreiro a cada hora enquanto espera na cidade." />
@@ -29,7 +33,7 @@
 		<string id="s2viSnCYOMSCW" text="Regeneração de Stamina Imersiva" />
 		<string id="01qKs9tTnkpZk" text="Regenera a resistência de ferraria com base na habilidade de ferraria do herói.{newline}Fórmula simples: (Habilidade de ferraria / 20) = Quantidade de regeneração por hora. Substitui [Horas para repor a resistência totalmente]. Em assentamentos, a regeneração padrão do jogo é complementada até esse valor." />
 		<string id="ey3zAJ91Tj1Fk" text="Horas para repor totalmente a resistência" />
-		<string id="hkyjCW0dowCis" text="Em quantas horas qualquer herói no grupo irá repor a resistência de 0% a 100%. Ignorado quando [Regeneração imersiva de resistência] está ativada. [Padrão: 72 horas]" />
+		<string id="hkyjCW0dowCis" text="Em quantas horas qualquer herói no grupo irá repor a resistência de 0% a 100% durante a viagem. Em povoamentos, isso é somado à regeneração original do jogo. Ignorado quando [Regeneração de Stamina Imersiva] ou [Apenas a regeneração de resistência original do jogo] está ativada. [Padrão: 72 horas]" />
 		<string id="eyXXNJ2r9YjOv" text="Divisor de regeneração imersiva" />
 		<string id="QnNdfiTqAmiD4" text="Um número auxiliar para calcular quanta stamina será reposta a cada hora se o modo imersivo for selecionado. Número maior = reposição mais longa. [Padrão: 20]" />
 		<string id="VSSW_q7Tn2Lx" text="Configurações técnicas" />

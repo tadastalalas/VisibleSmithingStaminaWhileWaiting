@@ -17,10 +17,14 @@
 		<string id="wY5QrbROdk7M5" text="Wyświetlaj powiadomienia o poziomie wytrzymałości kowalskiej jako okrągłe okienko po prawej stronie ekranu." />
 		<string id="GK78CZFIe9Dti" text="Przestań czekać, gdy wytrzymałość będzie pełna" />
 		<string id="yOQyJJBraA767" text="Bohater przestanie czekać, gdy wytrzymałość głównego bohatera osiągnie 100%." />
+		<string id="VSSW_h4Xn8Qw" text="Tylko regeneracja wytrzymałości z podstawowej gry" />
+		<string id="VSSW_Jt6rB2y" text="Ten mod nie dodaje wytrzymałości kowalskiej: odnawia się ona tylko w osadach, w tempie podstawowej gry. [Regeneruj wytrzymałość podczas podróży], [Godziny na pełne uzupełnienie wytrzymałości] i [Wciągająca regeneracja wytrzymałości] są ignorowane. Powiadomienia nadal działają. [Domyślnie: wyłączone]" />
 		<string id="sO6sGMmSdvZQW" text="Regeneruj wytrzymałość podczas podróży" />
 		<string id="Z1K0iP4UAKq6c" text="Wszyscy członkowie drużyny bohaterów będą regenerować wytrzymałość kowalską podczas podróży." />
 		<string id="6qMBxn8agWxK2" text="Pokaż powiadomienia podczas podróży" />
 		<string id="zCzem6NK44Yde" text="Pokaż powiadomienia o regeneracji wytrzymałości kowalskiej, gdy bohater jest poza miastem." />
+		<string id="VSSW_p3Zc7Vd" text="Pokazuj paski wytrzymałości podczas czekania" />
+		<string id="VSSW_Wk9sE5n" text="Gdy po pracy w kuźni czekasz w mieście lub zamku, u dołu ekranu wysuwają się portrety z paskami wytrzymałości. Pokazują bohaterów z twojej drużyny o najniższej wytrzymałości i znikają, gdy jest pełna. [Domyślnie: włączone]" />
 		<string id="zdTrD1TxVpbQY" text="Wytrzymałość drużyny wynosi {percent}%" />
 		<string id="6oTamV4M8XdZO" text="[Miasto] Pokaż aktualny procent wytrzymałości" />
 		<string id="WtDruY7sQcxsx" text="Pokaż aktualny poziom wytrzymałości kowala co godzinę podczas oczekiwania w mieście." />
@@ -29,7 +33,7 @@
 		<string id="s2viSnCYOMSCW" text="Wciągająca regeneracja wytrzymałości" />
 		<string id="01qKs9tTnkpZk" text="Regeneruje wytrzymałość kowalską na podstawie umiejętności kowalskich bohatera.{newline}Prosty wzór: (umiejętność kowalska / 20) = ilość regeneracji na godzinę. Nadpisuje [Godziny do pełnej regeneracji wytrzymałości]. W osadach regeneracja z podstawowej gry jest uzupełniana do tej wartości." />
 		<string id="ey3zAJ91Tj1Fk" text="Godziny na pełne uzupełnienie wytrzymałości" />
-		<string id="hkyjCW0dowCis" text="Po ilu godzinach bohater w drużynie odnowi wytrzymałość z 0% do 100%. Ignorowane, gdy włączona jest [Immersyjna regeneracja wytrzymałości]. [Domyślnie: 72 godziny]" />
+		<string id="hkyjCW0dowCis" text="W ile godzin dowolny bohater w drużynie odnowi wytrzymałość z 0% do 100% podczas podróży. W osadach jest to dodawane do regeneracji z podstawowej gry. Ignorowane, gdy włączona jest opcja [Wciągająca regeneracja wytrzymałości] lub [Tylko regeneracja wytrzymałości z podstawowej gry]. [Domyślnie: 72 godziny]" />
 		<string id="eyXXNJ2r9YjOv" text="Dzielnik regeneracji immersyjnej" />
 		<string id="QnNdfiTqAmiD4" text="Liczba pomocnicza do obliczania, ile wytrzymałości będzie uzupełniane co godzinę, jeśli wybrano tryb immersyjny. Wyższa liczba = dłuższe uzupełnianie. [Domyślnie: 20]" />
 		<string id="VSSW_q7Tn2Lx" text="Ustawienia techniczne" />

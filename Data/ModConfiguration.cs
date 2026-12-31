@@ -9,11 +9,13 @@ public class ModConfiguration
     public const bool ShowMessageOnTheScreenDefault = true;
     public const bool ShowMessageAsPopUpDefault = true;
     public const bool StopWaitingWhenStaminaIsFullDefault = false;
+    public const bool VanillaStaminaRegenOnlyDefault = false;
     public const bool RegenStaminaWhileTravellingDefault = true;
     public const int HoursToFullStaminaRegenDefault = 72;
     public const int HoursToFullStaminaRegenMin = 6;
     public const int HoursToFullStaminaRegenMax = 168;
     public const bool ShowNotificationsWhileTravellingDefault = true;
+    public const bool ShowStaminaBarsWhileWaitingDefault = true;
     public const bool ShowCurrentPartysStaminaPercentWhileInTownDefault = false;
     public const bool ShowCurrentStaminaPercentWhileTravellingDefault = false;
     public const bool UseSmithingSkillForStaminaRegenDefault = true;
@@ -45,9 +47,11 @@ public class ModConfiguration
     public class AdditionalOptionsSection
     {
         public bool StopWaitingWhenStaminaIsFull { get; set; } = StopWaitingWhenStaminaIsFullDefault;
+        public bool VanillaStaminaRegenOnly { get; set; } = VanillaStaminaRegenOnlyDefault;
         public bool RegenStaminaWhileTravelling { get; set; } = RegenStaminaWhileTravellingDefault;
         public int HoursToFullStaminaRegen { get; set; } = HoursToFullStaminaRegenDefault;
         public bool ShowNotificationsWhileTravelling { get; set; } = ShowNotificationsWhileTravellingDefault;
+        public bool ShowStaminaBarsWhileWaiting { get; set; } = ShowStaminaBarsWhileWaitingDefault;
         public bool ShowCurrentPartysStaminaPercentWhileInTown { get; set; } = ShowCurrentPartysStaminaPercentWhileInTownDefault;
         public bool ShowCurrentStaminaPercentWhileTravelling { get; set; } = ShowCurrentStaminaPercentWhileTravellingDefault;
         public bool UseSmithingSkillForStaminaRegen { get; set; } = UseSmithingSkillForStaminaRegenDefault;

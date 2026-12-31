@@ -17,10 +17,14 @@
 		<string id="wY5QrbROdk7M5" text="在屏幕右侧以圆形弹出窗口的形式显示锻造体力通知。" />
 		<string id="GK78CZFIe9Dti" text="体力全满时停止等待" />
 		<string id="yOQyJJBraA767" text="当主角的体力达到 100% 时停止等待。" />
+		<string id="VSSW_h4Xn8Qw" text="仅使用原版体力恢复" />
+		<string id="VSSW_Jt6rB2y" text="此模组不会额外恢复锻造体力：体力只会在定居点中以游戏原版的速度恢复。[旅行时恢复体力]、[完全恢复体力所需小时数]和[沉浸式体力恢复]将被忽略。通知仍会正常显示。[ 默认：禁用 ]" />
 		<string id="sO6sGMmSdvZQW" text="旅行时恢复体力" />
 		<string id="Z1K0iP4UAKq6c" text="部队中的所有英雄在旅行时都会恢复锻造体力。" />
 		<string id="6qMBxn8agWxK2" text="旅行时显示通知" />
 		<string id="zCzem6NK44Yde" text="当英雄不在城镇时显示锻造体力恢复通知。" />
+		<string id="VSSW_p3Zc7Vd" text="等待时显示体力条" />
+		<string id="VSSW_Wk9sE5n" text="锻造后在城镇或城堡等待时，屏幕底部会滑入带有体力条的头像，显示部队中体力最低的英雄，体力全满后便会消失。[ 默认：启用 ]" />
 		<string id="zdTrD1TxVpbQY" text="部队体力为 {percent}%" />
 		<string id="6oTamV4M8XdZO" text="[城镇] 显示目前体力百分比" />
 		<string id="WtDruY7sQcxsx" text="在城镇等待时每小时显示当前锻造体力百分比。" />
@@ -29,7 +33,7 @@
 		<string id="s2viSnCYOMSCW" text="沉浸式体力恢复" />
 		<string id="01qKs9tTnkpZk" text="根据英雄的锻造技能恢复锻造体力。{newline}简单公式：（锻造技能 / 20）= 每小时恢复量。此选项会覆盖[完全恢复体力所需小时数]。在定居点中，原版的恢复量会被补足至此数值。" />
 		<string id="ey3zAJ91Tj1Fk" text="完全恢复体力所需小时数" />
-		<string id="hkyjCW0dowCis" text="部队中任何一位英雄的体力从 0% 恢复到 100% 所需的小时数。启用[沉浸式体力恢复]时将被忽略。[ 默认：72 小时 ]" />
+		<string id="hkyjCW0dowCis" text="旅行时，部队中任何一位英雄的体力从 0% 恢复到 100% 所需的小时数。在定居点中，此恢复量会与原版的恢复量叠加。启用[沉浸式体力恢复]或[仅使用原版体力恢复]时将被忽略。[ 默认：72 小时 ]" />
 		<string id="eyXXNJ2r9YjOv" text="沉浸式恢复除数" />
 		<string id="QnNdfiTqAmiD4" text="一个辅助数字，用于计算选择沉浸模式时每小时将恢复多少体力。数字越高 = 恢复时间越长。[ 默认：20 ]" />
 		<string id="VSSW_q7Tn2Lx" text="技术设置" />

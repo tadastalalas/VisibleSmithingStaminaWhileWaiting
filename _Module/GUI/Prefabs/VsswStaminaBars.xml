@@ -1,0 +1,82 @@
+<Prefab>
+  <Constants>
+    <!-- Card = the hero card of the smithy, a little smaller. Row = card + name. The panel rests above the time controls (about 71 high). -->
+    <Constant Name="Vssw.Card.Width" Value="112" />
+    <Constant Name="Vssw.Card.Height" Value="82" />
+    <Constant Name="Vssw.Row.Height" Value="104" />
+    <Constant Name="Vssw.Row.MarginBottom" Value="84" />
+  </Constants>
+  <VisualDefinitions>
+    <!-- Default = below the screen: row height + margin + a little more. -->
+    <VisualDefinition Name="VsswSlide" TransitionDuration="0.6" EaseType="EaseOut" EaseFunction="Quint">
+      <VisualState PositionYOffset="200" State="Default" />
+      <VisualState PositionYOffset="0" State="Shown" />
+    </VisualDefinition>
+    <!-- One full portrait: it slides down, then its gap closes. The delay is part of the duration; total = Balance.StaminaBarLeaveSeconds. -->
+    <VisualDefinition Name="VsswSlideCard" TransitionDuration="0.6" EaseType="EaseInOut" EaseFunction="Cubic">
+      <VisualState PositionYOffset="0" State="Default" />
+      <VisualState PositionYOffset="200" State="Leaving" />
+    </VisualDefinition>
+    <VisualDefinition Name="VsswCloseGap" DelayOnBegin="0.5" TransitionDuration="1" EaseType="EaseInOut" EaseFunction="Cubic">
+      <VisualState SuggestedWidth="!Vssw.Card.Width" MarginLeft="4" MarginRight="4" State="Default" />
+      <VisualState SuggestedWidth="0" MarginLeft="0" MarginRight="0" State="Leaving" />
+    </VisualDefinition>
+  </VisualDefinitions>
+  <Window>
+    <Widget DoNotAcceptEvents="true" DoNotPassEventsToChildren="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent">
+      <Children>
+
+        <BoolStateChangerBrushWidget VisualDefinition="VsswSlide" DoNotAcceptEvents="true" DoNotPassEventsToChildren="true" WidthSizePolicy="CoverChildren" HeightSizePolicy="Fixed" SuggestedHeight="!Vssw.Row.Height" HorizontalAlignment="Center" VerticalAlignment="Bottom" MarginBottom="!Vssw.Row.MarginBottom" PositionYOffset="200" BooleanCheck="@IsShown" TrueState="Shown" FalseState="Default">
+          <Children>
+
+            <ListPanel DataSource="{Heroes}" DoNotAcceptEvents="true" WidthSizePolicy="CoverChildren" HeightSizePolicy="StretchToParent" StackLayout.LayoutMethod="HorizontalLeftToRight">
+              <ItemTemplate>
+
+                <BoolStateChangerBrushWidget VisualDefinition="VsswCloseGap" DoNotAcceptEvents="true" WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="!Vssw.Card.Width" MarginLeft="4" MarginRight="4" BooleanCheck="@IsLeaving" TrueState="Leaving" FalseState="Default">
+                  <Children>
+                  <BoolStateChangerBrushWidget VisualDefinition="VsswSlideCard" DoNotAcceptEvents="true" WidthSizePolicy="Fixed" HeightSizePolicy="StretchToParent" SuggestedWidth="!Vssw.Card.Width" HorizontalAlignment="Center" BooleanCheck="@IsLeaving" TrueState="Leaving" FalseState="Default">
+                  <Children>
+
+                    <!--Card-->
+                    <Widget DoNotAcceptEvents="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="!Vssw.Card.Height" VerticalAlignment="Top">
+                      <Children>
+                        <BrushWidget DoNotAcceptEvents="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Brush="Crafting.Order.Card" />
+                        <Widget DoNotAcceptEvents="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginLeft="2" MarginRight="2" MarginBottom="2" Sprite="scrollable_field_gradient_9" />
+                        <ImageIdentifierWidget DataSource="{HeroData\ImageIdentifier}" DoNotAcceptEvents="true" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="86" SuggestedHeight="60" HorizontalAlignment="Left" VerticalAlignment="Bottom" MarginLeft="2" PositionYOffset="-2" AdditionalArgs="@AdditionalArgs" ImageId="@Id" TextureProviderName="@TextureProviderName" IsDisabled="true" OverrideDefaultStateSwitchingEnabled="false" />
+
+                        <!--Stamina-->
+                        <ListPanel DoNotAcceptEvents="true" WidthSizePolicy="CoverChildren" HeightSizePolicy="CoverChildren" HorizontalAlignment="Right" VerticalAlignment="Center" MarginRight="4" StackLayout.LayoutMethod="VerticalBottomToTop">
+                          <Children>
+                            <BrushWidget DoNotAcceptEvents="true" WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="8" SuggestedHeight="46" MarginTop="5" HorizontalAlignment="Center" Brush="TownManagement.GovernorPopup.GoldFrame">
+                              <Children>
+                                <FillBarVerticalClipTierColorsWidget DoNotAcceptEvents="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" MarginTop="2" MarginBottom="2" MaxAmount="@MaxStamina" InitialAmountAsFloat="@CurrentStamina" FillWidget="FillWidget" IsDirectionUpward="true" Sprite="BlankWhiteSquare_9" Color="#000000DD" MaxedColor="#08BF14FF" HighColor="#80AB22FF" MediumColor="#C75808FF" LowColor="#AD0303FF" HorizontalAlignment="Center">
+                                  <Children>
+                                    <Widget Id="FillWidget" DoNotAcceptEvents="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" Sprite="BlankWhiteSquare_9" Color="#348220FF" />
+                                  </Children>
+                                </FillBarVerticalClipTierColorsWidget>
+                              </Children>
+                            </BrushWidget>
+                            <TextWidget DoNotAcceptEvents="true" WidthSizePolicy="Fixed" HeightSizePolicy="CoverChildren" SuggestedWidth="32" HorizontalAlignment="Center" Brush="Crafting.Stamina.Percentage.Text" Text="@StaminaPercentage" />
+                          </Children>
+                        </ListPanel>
+                      </Children>
+                    </Widget>
+
+                    <!--Name-->
+                    <TextWidget DoNotAcceptEvents="true" WidthSizePolicy="StretchToParent" HeightSizePolicy="Fixed" SuggestedHeight="20" VerticalAlignment="Bottom" Brush="TownManagement.GovernorPopup.Name.Text" Brush.FontSize="16" Brush.TextHorizontalAlignment="Center" Text="@NameText" />
+
+                  </Children>
+                  </BoolStateChangerBrushWidget>
+                  </Children>
+                </BoolStateChangerBrushWidget>
+
+              </ItemTemplate>
+            </ListPanel>
+
+          </Children>
+        </BoolStateChangerBrushWidget>
+
+      </Children>
+    </Widget>
+  </Window>
+</Prefab>

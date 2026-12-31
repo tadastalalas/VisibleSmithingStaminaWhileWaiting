@@ -1,3 +1,10 @@
+VSSW v1.5.8.1 :
+
+- Added the setting "Vanilla stamina regeneration only" (under "Additional options", off by default): smithing stamina recovers only as in the base game, and you still get the notifications.
+- Added stamina bars while waiting: after smithing, when you wait in a town or castle, up to 6 of your most tired heroes appear at the bottom of the screen and their bars fill up as you wait. They disappear when their stamina is full.
+   Setting: "Show stamina bars while waiting" (under "Additional options", on by default).
+- Changed the hint of "Hours to replenish stamina fully": it now says that in settlements this is added to the base game's regeneration.
+
 VSSW v1.5.8.0 :
 
 - Updated for game version 1.5.8 (War Sails 1.3.8).
