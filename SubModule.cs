@@ -3,6 +3,7 @@ using TaleWorlds.Core;
 using TaleWorlds.MountAndBlade;
 using VisibleSmithingStaminaWhileWaiting.Behaviors;
 using VisibleSmithingStaminaWhileWaiting.Core;
+using VisibleSmithingStaminaWhileWaiting.Models;
 using VisibleSmithingStaminaWhileWaiting.UI;
 
 namespace VisibleSmithingStaminaWhileWaiting;
@@ -31,5 +32,6 @@ public class SubModule : MBSubModuleBase
         ModSettings.Reload();
         CampaignGameStarter campaignGameStarter = (CampaignGameStarter)gameStarterObject;
         campaignGameStarter.AddBehavior(new VSSWhileWaiting());
+        campaignGameStarter.AddModel(new VsswSmithingModel());
     }
 }

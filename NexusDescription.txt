@@ -20,15 +20,14 @@
 
 [color=#6fa8dc]   Do I have to configure something? [/color][color=#93c47d]No.[/color] Notifications and stamina while travelling are already on. The settings are only there if you want to change something.
 [color=#6fa8dc]   Can I have only the notifications? [/color][color=#93c47d]Yes.[/color] Turn on [color=#ffd966]Vanilla stamina regeneration only[/color], and stamina recovers exactly as without this mod.
+[color=#6fa8dc]   Can I turn smithing stamina off completely? [/color][color=#93c47d]Yes.[/color] Turn on [color=#ffd966]Unlimited smithing stamina[/color], and nothing in the smithy costs stamina any more.
 [color=#6fa8dc]   Can I add it to an ongoing save? [/color][color=#93c47d]Yes, anytime.[/color] You don't need a new campaign.
 [color=#6fa8dc]   Will it break my save? [/color][color=#93c47d]No.[/color] It stores one small flag and a waiting notification. To remove the mod, [color=#93c47d]click the round notification away first[/color], then save.
 [color=#6fa8dc]   Does it work without other mods or War Sails? [/color][color=#93c47d]Yes.[/color] It needs nothing else.
 [color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] Only a mod that also [color=#e06666]changes smithing stamina[/color] overlaps with it. Better Smithing Continued and Serve as Soldier are taken into account. If you see something strange with another mod, tell me.
 
-[color=#ffff00][size=4]What's new in v1.5.8.1 (since v1.5.8.0)[/size][/color]
-[color=#ffd966]   New setting "Vanilla stamina regeneration only": stamina recovers only as in the base game, and you still get the notifications.[/color]
-[color=#93c47d]   New: stamina bars at the bottom of the screen while you wait in a town or castle after smithing.[/color]
-[color=#ffd966]   The hint of "Hours to replenish stamina fully" now says that in settlements this is added to the base game's regeneration.[/color]
+[color=#ffff00][size=4]What's new in v1.5.8.2 (since v1.5.8.1)[/size][/color]
+[color=#ffd966]   New setting "Unlimited smithing stamina": refining, smelting and smithing cost no stamina, so there is no waiting and no stamina messages.[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
 [color=#6fa8dc][size=3]Notifications[/size][/color]
@@ -49,6 +48,9 @@
 
 [color=#6fa8dc][size=3]Vanilla stamina regeneration only[/size][/color]
 [color=#ffd966]   For those who only want the notifications: this mod adds no stamina, in settlements or on the road. This is off by default.[/color]
+
+[color=#6fa8dc][size=3]Unlimited smithing stamina[/size][/color]
+[color=#ffd966]   Refining, smelting and smithing cost no stamina, so there is no waiting and no stamina messages. This is off by default.[/color]
 
 [color=#6fa8dc][size=3]Stop waiting when stamina is full[/size][/color]
 [color=#ffd966]   Waiting in town ends by itself and the game is paused. This is off by default.[/color]
@@ -73,6 +75,7 @@ Português (BR), 简体中文, 繁體中文, Deutsch, Français, Italiano, 日�
 [color=#ffd966]   Round popup notification[/color] - default [color=#6aa84f]on[/color]
 [color=#6fa8dc]Additional options:[/color]
 [color=#ffd966]   Stop waiting when stamina is full[/color] - default [color=#e06666]off[/color]
+[color=#ffd966]   Unlimited smithing stamina[/color] - default [color=#e06666]off[/color] (when on, the notifications, the bars and the regeneration settings have nothing to do)
 [color=#ffd966]   Vanilla stamina regeneration only[/color] - default [color=#e06666]off[/color] (when on, the other regeneration settings are ignored)
 [color=#ffd966]   Regenerate stamina while travelling[/color] - default [color=#6aa84f]on[/color]
 [color=#ffd966]   Hours to replenish stamina fully[/color] - 6 to 168, default [color=#93c47d]72[/color] (while travelling; in settlements it is added to the game's own recovery; ignored when Immersive Stamina Regen is on)

@@ -17,6 +17,8 @@
 		<string id="wY5QrbROdk7M5" text="在螢幕右側以圓形彈出視窗的形式顯示鍛造耐力通知。" />
 		<string id="GK78CZFIe9Dti" text="耐力全滿時停止等待" />
 		<string id="yOQyJJBraA767" text="當主角的耐力達到 100% 時停止等待。" />
+		<string id="VSSW_u8Lf2Ta" text="無限鍛造耐力" />
+		<string id="VSSW_Gy5vC1m" text="精煉、熔煉和鍛造不消耗耐力，部隊中的英雄始終保持滿耐力。由於無需等待，因此不會出現耐力通知或耐力條，恢復相關設定也將被忽略。[ 預設：停用 ]" />
 		<string id="VSSW_h4Xn8Qw" text="僅使用原版耐力恢復" />
 		<string id="VSSW_Jt6rB2y" text="此模組不會額外恢復鍛造耐力：耐力只會在定居點中以遊戲原版的速度恢復。[旅行時恢復耐力]、[完全恢復耐力所需小時數]和[沉浸式耐力恢復]將被忽略。通知仍會正常顯示。[ 預設：停用 ]" />
 		<string id="sO6sGMmSdvZQW" text="旅行時恢復耐力" />

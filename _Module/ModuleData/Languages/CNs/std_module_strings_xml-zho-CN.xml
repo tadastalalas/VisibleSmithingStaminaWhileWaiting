@@ -17,6 +17,8 @@
 		<string id="wY5QrbROdk7M5" text="在屏幕右侧以圆形弹出窗口的形式显示锻造体力通知。" />
 		<string id="GK78CZFIe9Dti" text="体力全满时停止等待" />
 		<string id="yOQyJJBraA767" text="当主角的体力达到 100% 时停止等待。" />
+		<string id="VSSW_u8Lf2Ta" text="无限锻造体力" />
+		<string id="VSSW_Gy5vC1m" text="精炼、熔炼和锻造不消耗体力，部队中的英雄始终保持满体力。由于无需等待，因此不会出现体力通知或体力条，恢复相关设置也将被忽略。[ 默认：禁用 ]" />
 		<string id="VSSW_h4Xn8Qw" text="仅使用原版体力恢复" />
 		<string id="VSSW_Jt6rB2y" text="此模组不会额外恢复锻造体力：体力只会在定居点中以游戏原版的速度恢复。[旅行时恢复体力]、[完全恢复体力所需小时数]和[沉浸式体力恢复]将被忽略。通知仍会正常显示。[ 默认：禁用 ]" />
 		<string id="sO6sGMmSdvZQW" text="旅行时恢复体力" />

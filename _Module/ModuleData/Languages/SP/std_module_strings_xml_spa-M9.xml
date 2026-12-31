@@ -17,6 +17,8 @@
 		<string id="wY5QrbROdk7M5" text="Mostrar notificación de resistencia de herrería como una ventana emergente redonda en el lado derecho de la pantalla." />
 		<string id="GK78CZFIe9Dti" text="Deja de esperar cuando la resistencia esté llena" />
 		<string id="yOQyJJBraA767" text="El héroe dejará de esperar cuando la resistencia del héroe principal alcance el 100%." />
+		<string id="VSSW_u8Lf2Ta" text="Resistencia de herrería ilimitada" />
+		<string id="VSSW_Gy5vC1m" text="Refinar, fundir y forjar no cuestan resistencia, y los héroes de tu grupo siempre tienen la resistencia llena. No hay nada que esperar, así que no aparecen notificaciones ni barras de resistencia, y se ignoran los ajustes de regeneración. [Predeterminado: desactivado]" />
 		<string id="VSSW_h4Xn8Qw" text="Solo la regeneración de resistencia original del juego" />
 		<string id="VSSW_Jt6rB2y" text="Este mod no añade resistencia de herrería: solo se recupera en los asentamientos, a la velocidad del propio juego. [Regenera la resistencia mientras viajas], [Horas para reponer la resistencia por completo] y [Regeneración de resistencia inmersiva] se ignoran. Las notificaciones siguen funcionando. [Predeterminado: desactivado]" />
 		<string id="sO6sGMmSdvZQW" text="Regenera la resistencia mientras viajas" />

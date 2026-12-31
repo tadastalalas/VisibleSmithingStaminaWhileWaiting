@@ -17,6 +17,8 @@
 		<string id="wY5QrbROdk7M5" text="Zeigt eine Benachrichtigung zur Ausdauer beim Schmieden als rundes Popup auf der rechten Seite des Bildschirms an." />
 		<string id="GK78CZFIe9Dti" text="Hören Sie auf zu warten, wenn die Ausdauer voll ist" />
 		<string id="yOQyJJBraA767" text="Der Held hört auf zu warten, wenn die Ausdauer des Haupthelden 100 % erreicht." />
+		<string id="VSSW_u8Lf2Ta" text="Unbegrenzte Schmiedeausdauer" />
+		<string id="VSSW_Gy5vC1m" text="Veredeln, Einschmelzen und Schmieden kosten keine Ausdauer, und die Helden Ihrer Gruppe haben immer volle Ausdauer. Es gibt nichts abzuwarten, daher erscheinen keine Ausdauerbenachrichtigungen oder -balken, und die Regenerationseinstellungen werden ignoriert. [Standard: deaktiviert]" />
 		<string id="VSSW_h4Xn8Qw" text="Nur die Ausdauerregeneration des Grundspiels" />
 		<string id="VSSW_Jt6rB2y" text="Diese Mod fügt keine Schmiedeausdauer hinzu: Sie regeneriert sich nur in Siedlungen, in der Geschwindigkeit des Grundspiels. [Regeneriere Ausdauer auf Reisen], [Stunden, um die Ausdauer vollständig wiederherzustellen] und [Immersive Ausdauerregeneration] werden ignoriert. Benachrichtigungen funktionieren weiterhin. [Standard: deaktiviert]" />
 		<string id="sO6sGMmSdvZQW" text="Regeneriere Ausdauer auf Reisen" />

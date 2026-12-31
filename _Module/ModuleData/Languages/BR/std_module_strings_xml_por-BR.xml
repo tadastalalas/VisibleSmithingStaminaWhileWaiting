@@ -17,6 +17,8 @@
 		<string id="wY5QrbROdk7M5" text="Exibir notificação de resistência de ferreiro como um pop-up redondo no lado direito da tela." />
 		<string id="GK78CZFIe9Dti" text="Pare de esperar quando a resistência estiver cheia" />
 		<string id="yOQyJJBraA767" text="O herói parará de esperar quando a resistência do herói principal atingir 100%." />
+		<string id="VSSW_u8Lf2Ta" text="Resistência de ferraria ilimitada" />
+		<string id="VSSW_Gy5vC1m" text="Refinar, fundir e forjar não custam resistência, e os heróis do seu grupo têm sempre a resistência cheia. Não há nada a esperar, então não aparecem notificações nem barras de resistência, e as configurações de regeneração são ignoradas. [Padrão: desabilitado]" />
 		<string id="VSSW_h4Xn8Qw" text="Apenas a regeneração de resistência original do jogo" />
 		<string id="VSSW_Jt6rB2y" text="Este mod não adiciona resistência de ferraria: ela se recupera apenas em povoamentos, na velocidade do próprio jogo. [Regenera a resistência enquanto viaja], [Horas para repor totalmente a resistência] e [Regeneração de Stamina Imersiva] são ignorados. As notificações continuam funcionando. [Padrão: desabilitado]" />
 		<string id="sO6sGMmSdvZQW" text="Regenera a resistência enquanto viaja" />

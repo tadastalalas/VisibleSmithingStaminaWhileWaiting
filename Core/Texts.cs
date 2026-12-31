@@ -32,6 +32,8 @@ internal static class Texts
         public const string GroupAdditional = "{=2wemouR6uduxG}Additional options:";
         public const string StopWaitingWhenStaminaIsFull = "{=GK78CZFIe9Dti}Stop waiting when stamina is full";
         public const string StopWaitingWhenStaminaIsFullHint = "{=yOQyJJBraA767}Hero will stop waiting when main hero stamina reaches 100%.";
+        public const string UnlimitedSmithingStamina = "{=VSSW_u8Lf2Ta}Unlimited smithing stamina";
+        public const string UnlimitedSmithingStaminaHint = "{=VSSW_Gy5vC1m}Refining, smelting and smithing cost no stamina, and the heroes in your party always have full stamina. There is nothing to wait for, so no stamina notifications or bars appear, and the regeneration settings are ignored. [Default: disabled]";
         public const string VanillaStaminaRegenOnly = "{=VSSW_h4Xn8Qw}Vanilla stamina regeneration only";
         public const string VanillaStaminaRegenOnlyHint = "{=VSSW_Jt6rB2y}This mod adds no smithing stamina: it recovers only in settlements, at the game's own speed. [Regenerate stamina while travelling], [Hours to replenish stamina fully] and [Immersive Stamina Regen] are ignored. Notifications still work. [Default: disabled]";
         public const string RegenStaminaWhileTravelling = "{=sO6sGMmSdvZQW}Regenerate stamina while travelling";

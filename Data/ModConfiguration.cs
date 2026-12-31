@@ -9,6 +9,7 @@ public class ModConfiguration
     public const bool ShowMessageOnTheScreenDefault = true;
     public const bool ShowMessageAsPopUpDefault = true;
     public const bool StopWaitingWhenStaminaIsFullDefault = false;
+    public const bool UnlimitedSmithingStaminaDefault = false;
     public const bool VanillaStaminaRegenOnlyDefault = false;
     public const bool RegenStaminaWhileTravellingDefault = true;
     public const int HoursToFullStaminaRegenDefault = 72;
@@ -47,6 +48,7 @@ public class ModConfiguration
     public class AdditionalOptionsSection
     {
         public bool StopWaitingWhenStaminaIsFull { get; set; } = StopWaitingWhenStaminaIsFullDefault;
+        public bool UnlimitedSmithingStamina { get; set; } = UnlimitedSmithingStaminaDefault;
         public bool VanillaStaminaRegenOnly { get; set; } = VanillaStaminaRegenOnlyDefault;
         public bool RegenStaminaWhileTravelling { get; set; } = RegenStaminaWhileTravellingDefault;
         public int HoursToFullStaminaRegen { get; set; } = HoursToFullStaminaRegenDefault;

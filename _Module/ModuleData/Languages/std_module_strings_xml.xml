@@ -17,6 +17,8 @@
 		<string id="wY5QrbROdk7M5" text="Show smithing stamina notification as a round pop up on the right side of the screen." />
 		<string id="GK78CZFIe9Dti" text="Stop waiting when stamina is full" />
 		<string id="yOQyJJBraA767" text="Hero will stop waiting when main hero stamina reaches 100%." />
+		<string id="VSSW_u8Lf2Ta" text="Unlimited smithing stamina" />
+		<string id="VSSW_Gy5vC1m" text="Refining, smelting and smithing cost no stamina, and the heroes in your party always have full stamina. There is nothing to wait for, so no stamina notifications or bars appear, and the regeneration settings are ignored. [Default: disabled]" />
 		<string id="VSSW_h4Xn8Qw" text="Vanilla stamina regeneration only" />
 		<string id="VSSW_Jt6rB2y" text="This mod adds no smithing stamina: it recovers only in settlements, at the game's own speed. [Regenerate stamina while travelling], [Hours to replenish stamina fully] and [Immersive Stamina Regen] are ignored. Notifications still work. [Default: disabled]" />
 		<string id="sO6sGMmSdvZQW" text="Regenerate stamina while travelling" />

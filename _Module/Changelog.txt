@@ -1,3 +1,7 @@
+VSSW v1.5.8.2 :
+
+- Added the setting "Unlimited smithing stamina" (under "Additional options", off by default): refining, smelting and smithing cost no stamina, so there is no waiting and no stamina messages.
+
 VSSW v1.5.8.1 :
 
 - Added the setting "Vanilla stamina regeneration only" (under "Additional options", off by default): smithing stamina recovers only as in the base game, and you still get the notifications.

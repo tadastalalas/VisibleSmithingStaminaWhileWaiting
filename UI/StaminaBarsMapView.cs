@@ -22,6 +22,7 @@ public class StaminaBarsMapView : MapView
     private readonly List<Hero> _tiredHeroes = [];
     private readonly StaminaBarsVM _dataSource = new();
     private bool _isWaiting;
+    private bool _isUnlimited;
 
     private static bool IsWaitingInTown =>
         ModSettings.ShowStaminaBarsWhileWaiting && Campaign.Current?.CurrentMenuContext?.GameMenu?.StringId == VSSWhileWaiting.TownWaitMenuId;
@@ -38,6 +39,11 @@ public class StaminaBarsMapView : MapView
     protected override void OnMapScreenUpdate(float dt)
     {
         base.OnMapScreenUpdate(dt);
+
+        // Switched on just now or in the loaded game: fill up at once, the player may be about to enter the smithy.
+        bool isUnlimited = ModSettings.UnlimitedSmithingStamina;
+        if (isUnlimited && !_isUnlimited) Campaign.Current?.GetCampaignBehavior<VSSWhileWaiting>()?.KeepStaminaFull();
+        _isUnlimited = isUnlimited;
 
         bool isWaiting = IsWaitingInTown;
         if (isWaiting && !_isWaiting) Open();

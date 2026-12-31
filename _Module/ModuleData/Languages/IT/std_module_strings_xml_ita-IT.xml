@@ -17,6 +17,8 @@
 		<string id="wY5QrbROdk7M5" text="Mostra la notifica della resistenza della forgiatura come un pop-up circolare sul lato destro dello schermo." />
 		<string id="GK78CZFIe9Dti" text="Smetti di aspettare quando la resistenza è al massimo" />
 		<string id="yOQyJJBraA767" text="L'eroe smetterà di aspettare quando la resistenza dell'eroe principale raggiungerà il 100%." />
+		<string id="VSSW_u8Lf2Ta" text="Resistenza di forgiatura illimitata" />
+		<string id="VSSW_Gy5vC1m" text="Raffinare, fondere e forgiare non costano resistenza, e gli eroi del tuo gruppo hanno sempre la resistenza piena. Non c'è nulla da aspettare, quindi non compaiono notifiche o barre della resistenza e le impostazioni di rigenerazione vengono ignorate. [Predefinito: disabilitato]" />
 		<string id="VSSW_h4Xn8Qw" text="Solo la rigenerazione della resistenza del gioco base" />
 		<string id="VSSW_Jt6rB2y" text="Questa mod non aggiunge resistenza di forgiatura: si rigenera solo negli insediamenti, alla velocità del gioco base. [Rigenera la resistenza durante il viaggio], [Ore per ripristinare completamente la resistenza] e [Rigenerazione della resistenza immersiva] vengono ignorati. Le notifiche continuano a funzionare. [Predefinito: disabilitato]" />
 		<string id="sO6sGMmSdvZQW" text="Rigenera la resistenza durante il viaggio" />

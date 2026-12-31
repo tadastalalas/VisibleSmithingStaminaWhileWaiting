@@ -7,6 +7,7 @@
     </NotificationSettings>
     <AdditionalOptions>
         <StopWaitingWhenStaminaIsFull>false</StopWaitingWhenStaminaIsFull>
+        <UnlimitedSmithingStamina>false</UnlimitedSmithingStamina>
         <VanillaStaminaRegenOnly>false</VanillaStaminaRegenOnly>
         <RegenStaminaWhileTravelling>true</RegenStaminaWhileTravelling>
         <HoursToFullStaminaRegen>72</HoursToFullStaminaRegen>

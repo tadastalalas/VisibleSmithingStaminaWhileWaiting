@@ -37,6 +37,8 @@ public class VSSWhileWaiting : CampaignBehaviorBase
     public override void RegisterEvents()
     {
         CampaignEvents.HourlyTickEvent.AddNonSerializedListener(this, OnHourlyTick);
+        // The town menu comes before the smithy: a hero who joined with little stamina is filled up in time.
+        CampaignEvents.GameMenuOpened.AddNonSerializedListener(this, _ => KeepStaminaFull());
         // Vanilla CraftingCampaignBehavior fires each of these right at the stamina cost (refine/smelt after, smith just before).
         CampaignEvents.OnItemsRefinedEvent.AddNonSerializedListener(this, (hero, _) => { if (IsInMainParty(hero)) MarkStaminaUsed("refining"); });
         CampaignEvents.OnEquipmentSmeltedByHeroEvent.AddNonSerializedListener(this, (hero, _) => { if (IsInMainParty(hero)) MarkStaminaUsed("smelting"); });
@@ -46,6 +48,24 @@ public class VSSWhileWaiting : CampaignBehaviorBase
 
     // SyncData keys: _vsswStaminaWasUsed
     public override void SyncData(IDataStore dataStore) => dataStore.SyncData(StaminaWasUsedKey, ref _staminaWasUsed);
+
+    // Unlimited smithing stamina: the smithy still refuses heroes with 10 stamina or less, although nothing costs stamina (VsswSmithingModel).
+    // Nobody is tired, so nothing is left to notify about.
+    internal void KeepStaminaFull()
+    {
+        Hero? hero = Hero.MainHero;
+        if (!ModSettings.UnlimitedSmithingStamina || hero == null) return;
+        _crafting ??= Campaign.Current?.GetCampaignBehavior<CraftingCampaignBehavior>();
+        if (_crafting == null) return;
+
+        Utilities.FillHeroesInParty(hero, _partyHeroes);
+        for (int i = 0; i < _partyHeroes.Count; i++)
+            _crafting.SetHeroCraftingStamina(_partyHeroes[i], _crafting.GetMaxHeroCraftingStamina(_partyHeroes[i]));
+
+        _staminaWasUsed = false;
+        _regenRemainder.Clear();
+        _lastStamina.Clear();
+    }
 
     // For the stamina bars: the most tired party heroes first. Empty when nobody smithed since the party was last full, or nobody is tired enough.
     internal void FillTiredHeroes(List<Hero> buffer)
@@ -71,13 +91,19 @@ public class VSSWhileWaiting : CampaignBehaviorBase
 
     private void MarkStaminaUsed(string source)
     {
-        if (_staminaWasUsed) return;
+        if (_staminaWasUsed || ModSettings.UnlimitedSmithingStamina) return;
         _staminaWasUsed = true;
         VsswLog.Debug("Party smithing stamina was used: " + source + ".");
     }
 
     private void OnHourlyTick()
     {
+        if (ModSettings.UnlimitedSmithingStamina)
+        {
+            KeepStaminaFull();
+            return;
+        }
+
         Hero? hero = Hero.MainHero;
         if (hero == null || !IsAbleToRegenerate(hero)) return;
         _crafting ??= Campaign.Current?.GetCampaignBehavior<CraftingCampaignBehavior>();

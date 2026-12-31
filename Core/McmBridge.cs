@@ -30,6 +30,8 @@ internal abstract class McmBridge
 
     internal abstract bool StopWaitingWhenStaminaIsFull();
 
+    internal abstract bool UnlimitedSmithingStamina();
+
     internal abstract bool VanillaStaminaRegenOnly();
 
     internal abstract bool RegenStaminaWhileTravelling();

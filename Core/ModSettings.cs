@@ -24,6 +24,8 @@ internal static class ModSettings
 
     internal static bool StopWaitingWhenStaminaIsFull => _mcm != null ? _mcm.StopWaitingWhenStaminaIsFull() : _xml.AdditionalOptions.StopWaitingWhenStaminaIsFull;
 
+    internal static bool UnlimitedSmithingStamina => _mcm != null ? _mcm.UnlimitedSmithingStamina() : _xml.AdditionalOptions.UnlimitedSmithingStamina;
+
     internal static bool VanillaStaminaRegenOnly => _mcm != null ? _mcm.VanillaStaminaRegenOnly() : _xml.AdditionalOptions.VanillaStaminaRegenOnly;
 
     internal static bool RegenStaminaWhileTravelling => _mcm != null ? _mcm.RegenStaminaWhileTravelling() : _xml.AdditionalOptions.RegenStaminaWhileTravelling;

@@ -17,6 +17,8 @@
 		<string id="wY5QrbROdk7M5" text="Wyświetlaj powiadomienia o poziomie wytrzymałości kowalskiej jako okrągłe okienko po prawej stronie ekranu." />
 		<string id="GK78CZFIe9Dti" text="Przestań czekać, gdy wytrzymałość będzie pełna" />
 		<string id="yOQyJJBraA767" text="Bohater przestanie czekać, gdy wytrzymałość głównego bohatera osiągnie 100%." />
+		<string id="VSSW_u8Lf2Ta" text="Nieograniczona wytrzymałość kowalska" />
+		<string id="VSSW_Gy5vC1m" text="Rafinacja, przetapianie i kucie nie kosztują wytrzymałości, a bohaterowie w twojej drużynie zawsze mają pełną wytrzymałość. Nie ma na co czekać, więc powiadomienia i paski wytrzymałości się nie pojawiają, a ustawienia regeneracji są ignorowane. [Domyślnie: wyłączone]" />
 		<string id="VSSW_h4Xn8Qw" text="Tylko regeneracja wytrzymałości z podstawowej gry" />
 		<string id="VSSW_Jt6rB2y" text="Ten mod nie dodaje wytrzymałości kowalskiej: odnawia się ona tylko w osadach, w tempie podstawowej gry. [Regeneruj wytrzymałość podczas podróży], [Godziny na pełne uzupełnienie wytrzymałości] i [Wciągająca regeneracja wytrzymałości] są ignorowane. Powiadomienia nadal działają. [Domyślnie: wyłączone]" />
 		<string id="sO6sGMmSdvZQW" text="Regeneruj wytrzymałość podczas podróży" />

@@ -17,6 +17,8 @@
 		<string id="wY5QrbROdk7M5" text="Afficher la notification d'endurance de forge sous forme de fenêtre contextuelle sur le côté droit de l'écran." />
 		<string id="GK78CZFIe9Dti" text="Arrêtez d'attendre lorsque votre endurance est pleine" />
 		<string id="yOQyJJBraA767" text="Le héros arrêtera d'attendre lorsque l'endurance du héros principal atteindra 100 %." />
+		<string id="VSSW_u8Lf2Ta" text="Endurance de forge illimitée" />
+		<string id="VSSW_Gy5vC1m" text="Raffiner, fondre et forger ne coûtent pas d'endurance, et les héros de votre groupe ont toujours leur endurance au maximum. Il n'y a rien à attendre : aucune notification ni barre d'endurance n'apparaît, et les paramètres de régénération sont ignorés. [Par défaut : désactivé]" />
 		<string id="VSSW_h4Xn8Qw" text="Régénération d'endurance du jeu de base uniquement" />
 		<string id="VSSW_Jt6rB2y" text="Ce mod n'ajoute aucune endurance de forge : elle se régénère uniquement dans les colonies, à la vitesse du jeu de base. [Régénérer son endurance en voyageant], [Des heures pour reconstituer complètement l'endurance] et [Régénération immersive de l'endurance] sont ignorés. Les notifications fonctionnent toujours. [Par défaut : désactivé]" />
 		<string id="sO6sGMmSdvZQW" text="Régénérer son endurance en voyageant" />

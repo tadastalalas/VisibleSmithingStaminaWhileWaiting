@@ -17,6 +17,8 @@
 		<string id="wY5QrbROdk7M5" text="Ekranın sağ tarafında demircilik dayanıklılığı bildirimini yuvarlak bir açılır pencere olarak göster." />
 		<string id="GK78CZFIe9Dti" text="Dayanıklılık dolduğunda beklemeyi bırakın" />
 		<string id="yOQyJJBraA767" text="Ana kahramanın dayanıklılığı %100'e ulaştığında kahraman beklemeyi bırakacaktır." />
+		<string id="VSSW_u8Lf2Ta" text="Sınırsız demircilik dayanıklılığı" />
+		<string id="VSSW_Gy5vC1m" text="Arıtma, eritme ve dövme dayanıklılık harcamaz ve grubunuzdaki kahramanların dayanıklılığı her zaman doludur. Beklenecek bir şey olmadığından dayanıklılık bildirimleri ve çubukları görünmez, yenilenme ayarları da yok sayılır. [Varsayılan: devre dışı]" />
 		<string id="VSSW_h4Xn8Qw" text="Yalnızca oyunun kendi dayanıklılık yenilenmesi" />
 		<string id="VSSW_Jt6rB2y" text="Bu mod demircilik dayanıklılığı eklemez: dayanıklılık yalnızca yerleşkelerde, oyunun kendi hızında yenilenir. [Seyahat ederken dayanıklılığınızı yenileyin], [Dayanıklılığı tamamen yenilemek için saatler] ve [Sürükleyici Dayanıklılık Yenilenmesi] yok sayılır. Bildirimler çalışmaya devam eder. [Varsayılan: devre dışı]" />
 		<string id="sO6sGMmSdvZQW" text="Seyahat ederken dayanıklılığınızı yenileyin" />

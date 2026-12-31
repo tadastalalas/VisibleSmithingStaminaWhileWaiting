@@ -38,39 +38,43 @@ internal class MCMSettings : AttributeGlobalSettings<MCMSettings>
     [SettingPropertyGroup(Texts.Ids.GroupAdditional, GroupOrder = 1)]
     public bool StopWaitingWhenStaminaIsFull { get; set; } = ModConfiguration.StopWaitingWhenStaminaIsFullDefault;
 
-    [SettingPropertyBool(Texts.Ids.VanillaStaminaRegenOnly, Order = 1, RequireRestart = false, HintText = Texts.Ids.VanillaStaminaRegenOnlyHint)]
+    [SettingPropertyBool(Texts.Ids.UnlimitedSmithingStamina, Order = 1, RequireRestart = false, HintText = Texts.Ids.UnlimitedSmithingStaminaHint)]
+    [SettingPropertyGroup(Texts.Ids.GroupAdditional, GroupOrder = 1)]
+    public bool UnlimitedSmithingStamina { get; set; } = ModConfiguration.UnlimitedSmithingStaminaDefault;
+
+    [SettingPropertyBool(Texts.Ids.VanillaStaminaRegenOnly, Order = 2, RequireRestart = false, HintText = Texts.Ids.VanillaStaminaRegenOnlyHint)]
     [SettingPropertyGroup(Texts.Ids.GroupAdditional, GroupOrder = 1)]
     public bool VanillaStaminaRegenOnly { get; set; } = ModConfiguration.VanillaStaminaRegenOnlyDefault;
 
-    [SettingPropertyBool(Texts.Ids.RegenStaminaWhileTravelling, Order = 2, RequireRestart = false, HintText = Texts.Ids.RegenStaminaWhileTravellingHint)]
+    [SettingPropertyBool(Texts.Ids.RegenStaminaWhileTravelling, Order = 3, RequireRestart = false, HintText = Texts.Ids.RegenStaminaWhileTravellingHint)]
     [SettingPropertyGroup(Texts.Ids.GroupAdditional, GroupOrder = 1)]
     public bool RegenStaminaWhileTravelling { get; set; } = ModConfiguration.RegenStaminaWhileTravellingDefault;
 
-    [SettingPropertyInteger(Texts.Ids.HoursToFullStaminaRegen, ModConfiguration.HoursToFullStaminaRegenMin, ModConfiguration.HoursToFullStaminaRegenMax, WholeNumberFormat, Order = 3, RequireRestart = false, HintText = Texts.Ids.HoursToFullStaminaRegenHint)]
+    [SettingPropertyInteger(Texts.Ids.HoursToFullStaminaRegen, ModConfiguration.HoursToFullStaminaRegenMin, ModConfiguration.HoursToFullStaminaRegenMax, WholeNumberFormat, Order = 4, RequireRestart = false, HintText = Texts.Ids.HoursToFullStaminaRegenHint)]
     [SettingPropertyGroup(Texts.Ids.GroupAdditional, GroupOrder = 1)]
     public int HoursToFullStaminaRegen { get; set; } = ModConfiguration.HoursToFullStaminaRegenDefault;
 
-    [SettingPropertyBool(Texts.Ids.ShowNotificationsWhileTravelling, Order = 4, RequireRestart = false, HintText = Texts.Ids.ShowNotificationsWhileTravellingHint)]
+    [SettingPropertyBool(Texts.Ids.ShowNotificationsWhileTravelling, Order = 5, RequireRestart = false, HintText = Texts.Ids.ShowNotificationsWhileTravellingHint)]
     [SettingPropertyGroup(Texts.Ids.GroupAdditional, GroupOrder = 1)]
     public bool ShowNotificationsWhileTravelling { get; set; } = ModConfiguration.ShowNotificationsWhileTravellingDefault;
 
-    [SettingPropertyBool(Texts.Ids.ShowStaminaBarsWhileWaiting, Order = 5, RequireRestart = false, HintText = Texts.Ids.ShowStaminaBarsWhileWaitingHint)]
+    [SettingPropertyBool(Texts.Ids.ShowStaminaBarsWhileWaiting, Order = 6, RequireRestart = false, HintText = Texts.Ids.ShowStaminaBarsWhileWaitingHint)]
     [SettingPropertyGroup(Texts.Ids.GroupAdditional, GroupOrder = 1)]
     public bool ShowStaminaBarsWhileWaiting { get; set; } = ModConfiguration.ShowStaminaBarsWhileWaitingDefault;
 
-    [SettingPropertyBool(Texts.Ids.ShowCurrentPartysStaminaPercentWhileInTown, Order = 6, RequireRestart = false, HintText = Texts.Ids.ShowCurrentPartysStaminaPercentWhileInTownHint)]
+    [SettingPropertyBool(Texts.Ids.ShowCurrentPartysStaminaPercentWhileInTown, Order = 7, RequireRestart = false, HintText = Texts.Ids.ShowCurrentPartysStaminaPercentWhileInTownHint)]
     [SettingPropertyGroup(Texts.Ids.GroupAdditional, GroupOrder = 1)]
     public bool ShowCurrentPartysStaminaPercentWhileInTown { get; set; } = ModConfiguration.ShowCurrentPartysStaminaPercentWhileInTownDefault;
 
-    [SettingPropertyBool(Texts.Ids.ShowCurrentStaminaPercentWhileTravelling, Order = 7, RequireRestart = false, HintText = Texts.Ids.ShowCurrentStaminaPercentWhileTravellingHint)]
+    [SettingPropertyBool(Texts.Ids.ShowCurrentStaminaPercentWhileTravelling, Order = 8, RequireRestart = false, HintText = Texts.Ids.ShowCurrentStaminaPercentWhileTravellingHint)]
     [SettingPropertyGroup(Texts.Ids.GroupAdditional, GroupOrder = 1)]
     public bool ShowCurrentStaminaPercentWhileTravelling { get; set; } = ModConfiguration.ShowCurrentStaminaPercentWhileTravellingDefault;
 
-    [SettingPropertyBool(Texts.Ids.UseSmithingSkillForStaminaRegen, Order = 8, RequireRestart = false, HintText = Texts.Ids.UseSmithingSkillForStaminaRegenHint)]
+    [SettingPropertyBool(Texts.Ids.UseSmithingSkillForStaminaRegen, Order = 9, RequireRestart = false, HintText = Texts.Ids.UseSmithingSkillForStaminaRegenHint)]
     [SettingPropertyGroup(Texts.Ids.GroupAdditional, GroupOrder = 1)]
     public bool UseSmithingSkillForStaminaRegen { get; set; } = ModConfiguration.UseSmithingSkillForStaminaRegenDefault;
 
-    [SettingPropertyInteger(Texts.Ids.StaminaImmersiveRegenDivisor, ModConfiguration.StaminaImmersiveRegenDivisorMin, ModConfiguration.StaminaImmersiveRegenDivisorMax, WholeNumberFormat, Order = 9, RequireRestart = false, HintText = Texts.Ids.StaminaImmersiveRegenDivisorHint)]
+    [SettingPropertyInteger(Texts.Ids.StaminaImmersiveRegenDivisor, ModConfiguration.StaminaImmersiveRegenDivisorMin, ModConfiguration.StaminaImmersiveRegenDivisorMax, WholeNumberFormat, Order = 10, RequireRestart = false, HintText = Texts.Ids.StaminaImmersiveRegenDivisorHint)]
     [SettingPropertyGroup(Texts.Ids.GroupAdditional, GroupOrder = 1)]
     public int StaminaImmersiveRegenDivisor { get; set; } = ModConfiguration.StaminaImmersiveRegenDivisorDefault;
 
