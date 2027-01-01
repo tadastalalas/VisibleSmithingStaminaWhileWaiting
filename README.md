@@ -11,7 +11,7 @@ The mod stores one flag and a pending notification in the save. It can be added 
 
 ## Features
 
-All features, with their settings and source files, are listed in [FEATURES.md](FEATURES.md).
+All features are described on the [Nexus page](https://www.nexusmods.com/mountandblade2bannerlord/mods/7561).
 
 ## Building
 
